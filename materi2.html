@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Materi – UnMute</title>
+  <script src="auth.js" data-wajib></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="wadah">
+      <a href="index.html" class="logo">Un<span>Mute</span></a>
+      <nav aria-label="Navigasi utama">
+        <a href="index.html">Beranda</a>
+        <a href="daftar-materi.html" class="aktif">Materi</a>
+        <a href="daftar-kuis.html">Kuis</a>
+        <a href="berita.html">Berita</a>
+        <a href="diskusi.html">Forum</a>
+        <a href="login.html">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="judul-halaman">
+    <div class="wadah">
+      <h1>Materi bacaan</h1>
+      <p>Pilih topik di samping, baca, lalu tandai yang sudah selesai.</p>
+    </div>
+  </section>
+
+  <main class="seksi">
+    <div class="wadah">
+
+      <div class="progres-wadah">
+        <div class="progres-label" id="progresLabel">0 dari 5 topik selesai</div>
+        <div class="progres" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="progresBar">
+          <div class="progres-isi" id="progresIsi"></div>
+        </div>
+      </div>
+
+      <div class="materi-grid">
+        <ul class="tab-list" role="tablist" aria-label="Daftar topik materi">
+          <li><button class="topik-btn" role="tab" aria-selected="true" aria-controls="t0" id="tab0">Pengantar <span class="centang">✓</span></button></li>
+          <li><button class="topik-btn" role="tab" aria-selected="false" aria-controls="t1" id="tab1">Pengertian Perlindungan Demokrasi<span class="centang">✓</span></button></li>
+          <li><button class="topik-btn" role="tab" aria-selected="false" aria-controls="t2" id="tab2">Prinsip-Prinsip Demokrasi yang Harus Dilindungi<span class="centang">✓</span></button></li>
+          <li><button class="topik-btn" role="tab" aria-selected="false" aria-controls="t3" id="tab3">Mengapa Demokrasi Perlu Dilindungi? <span class="centang">✓</span></button></li>
+          <li><button class="topik-btn" role="tab" aria-selected="false" aria-controls="t4" id="tab4">Bentuk-Bentuk Perlindungan Demokrasi<span class="centang">✓</span></button></li>
+          <li><button class="topik-btn" role="tab" aria-selected="true" aria-controls="t5" id="tab0">Dasar Hukum Perlindungan Demokrasi di Indonesia<span class="centang">✓</span></button></li>
+          <li><button class="topik-btn" role="tab" aria-selected="false" aria-controls="t6" id="tab1">Lembaga yang Berperan Melindungi Demokrasi<span class="centang">✓</span></button></li>
+          <li><button class="topik-btn" role="tab" aria-selected="false" aria-controls="t7" id="tab2">Ancaman terhadap Demokrasi<span class="centang">✓</span></button></li>
+          <li><button class="topik-btn" role="tab" aria-selected="false" aria-controls="t8" id="tab3">Peran Mahasiswa dalam Melindungi Demokrasi <span class="centang">✓</span></button></li>
+          <li><button class="topik-btn" role="tab" aria-selected="false" aria-controls="t9" id="tab4">Rangkuman<span class="centang">✓</span></button></li>
+        </ul>
+
+        <div>
+          <!-- Topik 1 -->
+          <article class="panel" role="tabpanel" id="t0" aria-labelledby="tab0">
+            <h3>Pengantar</h3>
+             <div class="video-box">
+              <h4 class="video-judul">Video materi</h4>
+              <div class="video-bingkai" data-video="https://youtu.be/HOasZwybaig?si=Ge_Hzkmie3bUuEdo" data-judul="Apa itu kebebasan berpendapat?"></div>
+              <p class="video-ket">Sumber: YouTube</p>
+            </div>
+            <p>Demokrasi bukan hanya berkaitan dengan pemilihan umum, tetapi juga mencakup perlindungan hak warga negara, pembatasan kekuasaan, persamaan di hadapan hukum, kebebasan berpendapat, dan partisipasi masyarakat. </p>
+            <p>Perlindungan demokrasi diperlukan agar prinsip-prinsip tersebut tetap berjalan sesuai konstitusi dan tidak disalahgunakan oleh pihak yang memiliki kekuasaan.</p>
+            <p>Materi ini membahas pengertian dan prinsip perlindungan demokrasi, alasan demokrasi perlu dijaga, bentuk perlindungan, dasar hukum, lembaga yang berperan, ancaman demokrasi, serta peran mahasiswa dalam kehidupan demokratis.</p>
+            <div class="panel-nav">
+              <span></span>
+              <div><button class="tombol kecil pucat tandai" data-i="0">Tandai selesai</button> <button class="tombol kecil gelap lanjut" data-i="1">Topik berikutnya</button></div>
+            </div>
+          </article>
+
+          <!-- Topik 2 -->
+          <article class="panel" role="tabpanel" id="t1" aria-labelledby="tab1" hidden>
+            <h3>Pengertian Perlindungan Demokrasi</h3>
+            <p>Perlindungan demokrasi merupakan upaya menjaga prinsip, nilai, hak, dan mekanisme demokrasi agar tetap berjalan sesuai konstitusi. Perlindungan ini diperlukan agar kekuasaan tidak disalahgunakan, hak masyarakat tetap dihormati, dan rakyat dapat berpartisipasi dalam kehidupan bernegara.</p>
+            <p>Demokrasi tidak hanya diwujudkan melalui pemilihan umum, tetapi juga melalui kebebasan berpendapat, kebebasan berserikat, persamaan di hadapan hukum, partisipasi masyarakat, serta pengawasan terhadap penyelenggaraan pemerintahan.</p>
+            <p class="sumber">Sumber: Asshiddiqie (2005); Ubaedillah dan Rozak (2015).</p>
+            <div class="panel-nav">
+              <button class="tombol kecil pucat lanjut" data-i="0">Sebelumnya</button>
+              <div><button class="tombol kecil pucat tandai" data-i="1">Tandai selesai</button> <button class="tombol kecil gelap lanjut" data-i="2">Topik berikutnya</button></div>
+            </div>
+          </article>
+
+          <!-- Topik 3 -->
+          <article class="panel" role="tabpanel" id="t2" aria-labelledby="tab2" hidden>
+            <h3>Prinsip-Prinsip Demokrasi yang Harus Dilindungi</h3>
+            <div class="kutipan"><p><strong>a.	Kedaulatan rakyat:</strong> kekuasaan tertinggi berada di tangan rakyat dan dilaksanakan menurut Undang-Undang Dasar</p></div>
+            <div class="kutipan"><p><strong>b.	Supremasi hukum:</strong> penyelenggaraan negara harus berdasarkan hukum, bukan semata-mata kehendak penguasa.</p></div>
+            <div class="kutipan"><p><strong>c.	Persamaan di hadapan hukum:</strong>setiap warga negara memiliki kedudukan yang sama di hadapan hukum.</p></div>
+            <div class="kutipan"><p><strong>d.	Kebebasan berpendapat: </strong>masyarakat memiliki hak untuk menyampaikan gagasan, aspirasi, dan kritik dengan tetap menghormati hak orang lain.</p></div>
+            <div class="kutipan"><p><strong>e.	Partisipasi masyarakat:</strong></p>masyarakat berhak terlibat dalam proses politik dan pengambilan keputusan publik.</div>
+            <div class="kutipan"><p><strong>f.	Pembatasan kekuasaan: </strong>kekuasaan pemerintah perlu diawasi dan dibatasi agar tidak disalahgunakan.</p></div>
+              <div class="panel-nav">
+              <button class="tombol kecil pucat lanjut" data-i="0">Sebelumnya</button>
+              <div><button class="tombol kecil pucat tandai" data-i="1">Tandai selesai</button> <button class="tombol kecil gelap lanjut" data-i="2">Topik berikutnya</button></div>
+            </div>
+          </article>
+
+          <!-- Topik 4 -->
+          <article class="panel" role="tabpanel" id="t3" aria-labelledby="tab3" hidden>
+            <h3>Mengapa Demokrasi Perlu Dilindungi?</h3>
+            <p>Demokrasi dapat mengalami kemunduran apabila kebebasan masyarakat dibatasi secara tidak semestinya, lembaga negara tidak menjalankan fungsinya secara independen, dan penyalahgunaan kekuasaan tidak mendapatkan pengawasan.</p>
+            <p>Ancaman terhadap demokrasi juga dapat muncul ketika partisipasi masyarakat melemah, informasi publik dipenuhi disinformasi, atau kritik terhadap kebijakan tidak memperoleh ruang yang aman. Oleh karena itu, demokrasi perlu dijaga melalui penegakan hukum, penguatan lembaga negara, pendidikan kewarganegaraan, dan partisipasi masyarakat.</p>
+            <div class="kutipan"><p>Skor Democracy Index Indonesia yang dirilis Economist Intelligence Unit dapat digunakan sebagai salah satu indikator untuk melihat perkembangan demokrasi. Data indeks perlu dicantumkan dengan tahun dan sumber laporan yang tepat ketika materi dipublikasikan.</p></div>
+            <div class="panel-nav">
+              <button class="tombol kecil pucat lanjut" data-i="2">Sebelumnya</button>
+              <div><button class="tombol kecil pucat tandai" data-i="3">Tandai selesai</button> <button class="tombol kecil gelap lanjut" data-i="4">Topik berikutnya</button></div>
+            </div>
+          </article>
+
+          <!-- Topik 5 -->
+          <article class="panel" role="tabpanel" id="t4" aria-labelledby="tab4" hidden>
+            <h3>Bentuk-Bentuk Perlindungan Demokrasi</h3>
+            <ol>
+              <li>Perlindungan konstitusional: menjamin hak warga negara melalui ketentuan dalam UUD NRI Tahun 1945.</li>
+              <li>Perlindungan hukum: memberikan kepastian hukum dan perlindungan terhadap pelaksanaan hak demokratis.</li>
+              <li>Perlindungan kelembagaan: menjaga independensi lembaga negara serta mekanisme pengawasan dan pengimbangan kekuasaan.</li>
+              <li>Perlindungan partisipasi masyarakat: menyediakan ruang bagi masyarakat untuk menyampaikan aspirasi, kritik, dan masukan.</li>
+              <li>Perlindungan ruang digital: mendorong kebebasan berekspresi yang bertanggung jawab serta mencegah penyebaran informasi bohong dan ujaran kebencian.</li>
+            </ol>
+            <div class="panel-nav">
+              <button class="tombol kecil pucat lanjut" data-i="3">Sebelumnya</button>
+              <div><button class="tombol kecil pucat tandai" data-i="4">Tandai selesai</button> <a href="kuis.html" class="tombol kecil gelap">Coba kuisnya</a></div>
+            </div>
+          </article>
+
+           <!-- Topik 6 -->
+          <article class="panel" role="tabpanel" id="t4" aria-labelledby="tab4" hidden>
+            <h3>Bentuk-Bentuk Perlindungan Demokrasi</h3>
+            <ol>
+              <li><strong>UUD NRI Tahun 1945 Pasal 1 ayat (2):</strong> kedaulatan berada di tangan rakyat dan dilaksanakan menurut Undang-Undang Dasar.</li>
+              <li><strong>UUD NRI Tahun 1945 Pasal 27 ayat (1):</strong> persamaan kedudukan warga negara di dalam hukum dan pemerintahan.</li>
+              <li><strong>UUD NRI Tahun 1945 Pasal 28E ayat (3):</strong> hak atas kebebasan berserikat, berkumpul, dan mengeluarkan pendapat.</li>
+              <li><strong>UD NRI Tahun 1945 Pasal 28F:</strong> hak untuk berkomunikasi dan memperoleh serta menyampaikan informasi.</li>
+              <li><strong>UUD NRI Tahun 1945 Pasal 28J:</strong> kewajiban menghormati hak asasi orang lain dan ketentuan pembatasan hak yang ditetapkan dengan undang-undang.</li>
+              <li><strong>Undang-Undang Nomor 9 Tahun 1998:</strong> Kemerdekaan Menyampaikan Pendapat di Muka Umum.</li>
+              <li><strong>Undang-Undang Nomor 39 Tahun 1999:</strong>Hak Asasi Manusia.</li>
+              <li><strong>Undang-Undang Nomor 1 Tahun 2024:</strong> Perubahan Kedua atas Undang-Undang Nomor 11 Tahun 2008 tentang Informasi dan Transaksi Elektronik.</li>
+              <li><strong>Undang-Undang Nomor 1 Tahun 2023: </strong>Kitab Undang-Undang Hukum Pidana.
+            </ol>
+            <div class="panel-nav">
+              <button class="tombol kecil pucat lanjut" data-i="3">Sebelumnya</button>
+              <div><button class="tombol kecil pucat tandai" data-i="4">Tandai selesai</button> <a href="kuis.html" class="tombol kecil gelap">Coba kuisnya</a></div>
+            </div>
+          </article>
+
+           <!-- Topik 7 -->
+          <article class="panel" role="tabpanel" id="t4" aria-labelledby="tab4" hidden>
+            <h3>Bentuk-Bentuk Perlindungan Demokrasi</h3>
+            <ol>
+              <li>Mahkamah Konstitusi (MK): berwenang menguji undang-undang terhadap UUD NRI Tahun 1945 dan menjalankan kewenangan konstitusional lainnya.</li>
+              <li>Komisi Nasional Hak Asasi Manusia (Komnas HAM): menjalankan fungsi pengkajian, penelitian, penyuluhan, pemantauan, dan mediasi terkait hak asasi manusia..</li>
+              <li>Komisi Pemilihan Umum (KPU): menyelenggarakan pemilihan umum sesuai ketentuan peraturan perundang-undangan.</li>
+              <li>Badan Pengawas Pemilihan Umum (Bawaslu): mengawasi penyelenggaraan pemilihan umum. </li>
+              <li>Dewan Perwakilan Rakyat (DPR): menjalankan fungsi legislasi, anggaran, dan pengawasan.</li>
+              <li>Masyarakat sipil: melakukan kontrol sosial, menyampaikan aspirasi, dan mendorong akuntabilitas penyelenggaraan pemerintahan.</li>
+            </ol>
+            <div class="panel-nav">
+              <button class="tombol kecil pucat lanjut" data-i="3">Sebelumnya</button>
+              <div><button class="tombol kecil pucat tandai" data-i="4">Tandai selesai</button> <a href="kuis.html" class="tombol kecil gelap">Coba kuisnya</a></div>
+            </div>
+          </article>
+
+           <!-- Topik 8 -->
+          <article class="panel" role="tabpanel" id="t4" aria-labelledby="tab4" hidden>
+            <h3>Ancaman terhadap Demokrasi</h3>
+            <ul>
+              <li><strong>Ancaman dalam kehidupan bernegara</strong>meliputi penyalahgunaan kekuasaan, korupsi, lemahnya pengawasan terhadap pemerintah, pembatasan kebebasan sipil, dan rendahnya partisipasi masyarakat.</li>
+              <li><strong>Ancaman dalam ruang digital </strong>meliputi hoaks, disinformasi, ujaran kebencian, manipulasi opini publik, perundungan digital, serta ketakutan masyarakat dalam menyampaikan kritik.</li>
+              <li><strong>Ruang digital </strong>dapat memperluas partisipasi warga, tetapi pemanfaatannya perlu disertai literasi digital, pemeriksaan fakta, dan sikap menghormati perbedaan.</li>
+            </ul>
+            <div class="panel-nav">
+              <button class="tombol kecil pucat lanjut" data-i="3">Sebelumnya</button>
+              <div><button class="tombol kecil pucat tandai" data-i="4">Tandai selesai</button> <a href="kuis.html" class="tombol kecil gelap">Coba kuisnya</a></div>
+            </div>
+          </article>
+
+           <!-- Topik 9 -->
+          <article class="panel" role="tabpanel" id="t4" aria-labelledby="tab4" hidden>
+            <h3>Peran Mahasiswa dalam Melindungi Demokrasi</h3>
+            <ol>
+              <li>Meningkatkan literasi politik, hukum, dan kewarganegaraan.</li>
+              <li>Mengkritisi kebijakan pemerintah berdasarkan data dan alasan yang dapat dipertanggungjawabkan.</li>
+              <li>Berpartisipasi dalam diskusi, musyawarah, organisasi, dan kegiatan akademik.</li>
+              <li>Memeriksa kebenaran informasi sebelum membagikannya.</li>
+              <li>Menghargai perbedaan pendapat dan tidak menyebarkan ujaran kebencian.</li>
+              <li>Menghargai perbedaan pendapat dan tidak menyebarkan ujaran kebencian.</li>
+            </ol>
+            <div class="panel-nav">
+              <button class="tombol kecil pucat lanjut" data-i="3">Sebelumnya</button>
+              <div><button class="tombol kecil pucat tandai" data-i="4">Tandai selesai</button> <a href="kuis.html" class="tombol kecil gelap">Coba kuisnya</a></div>
+            </div>
+          </article> 
+
+          <!-- Topik 10 -->
+          <article class="panel" role="tabpanel" id="t4" aria-labelledby="tab4" hidden>
+            <h3>Rangkuman</h3>
+            <p>Perlindungan demokrasi merupakan upaya menjaga kedaulatan rakyat, supremasi hukum, persamaan, kebebasan, partisipasi, dan pembatasan kekuasaan. Perlindungan tersebut dilakukan melalui konstitusi, peraturan perundang-undangan, lembaga negara, masyarakat sipil, serta perilaku warga negara yang bertanggung jawab. Mahasiswa memiliki peran penting dalam menjaga demokrasi melalui sikap kritis, partisipatif, menghargai perbedaan, dan bijak menggunakan ruang digital.</p>
+            <div class="panel-nav">
+              <button class="tombol kecil pucat lanjut" data-i="3">Sebelumnya</button>
+              <div><button class="tombol kecil pucat tandai" data-i="4">Tandai selesai</button> <a href="kuis.html" class="tombol kecil gelap">Coba kuisnya</a></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===== DISKUSI MATERI ===== -->
+<section class="seksi diskusi-materi" id="diskusi" data-halaman="materi-pengantar">
+  <div class="wadah">
+    <h2 class="seksi-judul">Diskusi materi</h2>
+    <p class="seksi-intro">Ada yang belum dipahami atau ingin berbagi pendapat? Tulis di sini dan tanggapi teman dengan santun.</p>
+
+    <section class="komentar" aria-labelledby="dmJudul">
+
+      <div class="komentar-atas">
+        <h3 class="judul-balasan" id="dmJudul">Komentar (0)</h3>
+        <div class="urutan" role="group" aria-label="Urutkan komentar">
+          <button type="button" class="chip" id="dmBaru" aria-pressed="true">Terbaru</button>
+          <button type="button" class="chip" id="dmLama" aria-pressed="false">Terlama</button>
+        </div>
+      </div>
+
+      <!-- KARTU KOLOM KOMENTAR -->
+      <div class="kartu-komentar">
+        <div class="avatar kecil" id="dmAvatar" aria-hidden="true">?</div>
+
+        <form class="kartu-isi" id="dmForm" novalidate>
+          <label class="kartu-judul" for="dmIsi">Tulis komentarmu</label>
+          <div class="info err" id="dmInfo" hidden></div>
+
+          <textarea id="dmIsi" maxlength="1000" disabled
+            placeholder="Masuk dulu untuk menulis komentar"></textarea>
+          <div class="pesan-error" id="dmError"></div>
+
+          <p class="catatan-login" id="dmLogin">
+            Kamu perlu <a href="login.html" class="tautan">masuk</a> untuk ikut berdiskusi.
+            Membaca komentar boleh tanpa akun.
+          </p>
+
+          <div class="baris-aksi">
+            <button type="submit" class="tombol gelap kecil" id="dmKirim" disabled>Kirim komentar</button>
+            <span class="hitung" id="dmHitung">0 / 1000</span>
+          </div>
+        </form>
+      </div>
+
+      <!-- DAFTAR KOMENTAR DARI PENGGUNA LAIN -->
+      <div class="daftar-balasan" id="dmDaftar" aria-live="polite"></div>
+
+    </section>   
+  </div>        
+</section>
+
+  <footer>
+    <div class="wadah"><p>UnMute · Media belajar Pendidikan Pancasila dan Kewarganegaraan. Rujukan: UUD 1945 dan UU No. 9 Tahun 1998.</p></div>
+  </footer>
+ <script>
+    /* ===== Sapaan di navbar jika sudah login ===== */
+    try {
+      const nama = localStorage.getItem('namaUser');
+      const link = document.getElementById('linkMasuk');
+      if (nama && link) link.textContent = 'Halo, ' + nama;
+    } catch (e) {}
+
+    /* ===== VIDEO MATERI ===== */
+    /* Menerima link YouTube lengkap ATAU ID 11 karakter */
+    function ambilIdYoutube(teks) {
+      if (!teks) return '';
+      teks = teks.trim();
+      const cocok = teks.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([A-Za-z0-9_-]{11})/);
+      if (cocok) return cocok[1];
+      return /^[A-Za-z0-9_-]{11}$/.test(teks) ? teks : '';
+    }
+
+    function pesanVideo(b, teks) {
+      const p = document.createElement('div');
+      p.textContent = teks;
+      p.style.cssText = 'position:absolute;inset:0;display:grid;place-items:center;padding:20px;text-align:center;color:#fff;background:#14213d;font-family:sans-serif;font-size:.95rem;line-height:1.5';
+      b.appendChild(p);
+    }
+
+    function siapkanVideo(b) {
+      const kotak = b.closest('.video-box');
+      b.innerHTML = '';
+      /* jaga-jaga bila CSS video belum termuat: kotak tetap punya tinggi */
+      b.style.position = 'relative';
+      b.style.aspectRatio = '16 / 9';
+      b.style.overflow = 'hidden';
+      const judul = b.dataset.judul || 'video materi';
+
+      /* A. Video dari file sendiri */
+      if (b.dataset.file) {
+        const v = document.createElement('video');
+        v.controls = true;
+        v.preload = 'none';
+        if (b.dataset.poster) v.poster = b.dataset.poster;
+        v.src = b.dataset.file;
+        v.setAttribute('aria-label', judul);
+        v.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;background:#000';
+        b.appendChild(v);
+        return;
+      }
+
+      /* B. Video YouTube */
+      const sumber = (b.dataset.video || '').trim();
+      if (!sumber) {                      /* belum diisi: sembunyikan seluruh kotak video */
+        if (kotak) kotak.hidden = true;
+        return;
+      }
+      if (kotak) kotak.hidden = false;
+
+      const id = ambilIdYoutube(sumber);
+      if (!id) {
+        pesanVideo(b, 'Link YouTube tidak dikenali. Periksa isi data-video.');
+        return;
+      }
+
+      /* tautan cadangan di bawah video */
+      const ket = kotak ? kotak.querySelector('.video-ket') : null;
+      if (ket && !ket.querySelector('a')) {
+        ket.appendChild(document.createTextNode(' · '));
+        const a = document.createElement('a');
+        a.href = 'https://www.youtube.com/watch?v=' + encodeURIComponent(id);
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.textContent = 'Tonton di YouTube';
+        ket.appendChild(a);
+      }
+
+      const tombol = document.createElement('button');
+      tombol.type = 'button';
+      tombol.className = 'video-putar';
+      tombol.setAttribute('aria-label', 'Putar video: ' + judul);
+      tombol.style.backgroundImage = 'url(https://i.ytimg.com/vi/' + encodeURIComponent(id) + '/hqdefault.jpg)';
+      const ikon = document.createElement('span');
+      ikon.className = 'ikon-putar';
+      tombol.appendChild(ikon);
+
+      tombol.addEventListener('click', () => {
+        const f = document.createElement('iframe');
+        f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0';
+        f.title = judul;
+        f.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture';
+        f.allowFullscreen = true;
+        f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0;background:#000';
+        b.innerHTML = '';
+        b.appendChild(f);
+      });
+      b.appendChild(tombol);
+    }
+
+    function resetSemuaVideo() {
+      document.querySelectorAll('.video-bingkai').forEach(siapkanVideo);
+    }
+
+    /* ===== TAB + PROGRES ===== */
+    const tabs = document.querySelectorAll('.topik-btn');
+    const panels = document.querySelectorAll('.panel');
+    const tombolTandai = document.querySelectorAll('.tandai');
+    const selesai = new Set();
+
+    /* Muat progres tersimpan */
+    try { JSON.parse(localStorage.getItem('topikSelesai') || '[]').forEach(i => selesai.add(i)); } catch (e) {}
+    function simpan() { try { localStorage.setItem('topikSelesai', JSON.stringify([...selesai])); } catch (e) {} }
+
+    function tampilkanStatus() {
+      tabs.forEach((t, i) => t.classList.toggle('selesai', selesai.has(i)));
+      tombolTandai.forEach(b => b.textContent = selesai.has(+b.dataset.i) ? 'Sudah selesai ✓' : 'Tandai selesai');
+      const n = selesai.size, total = tabs.length;
+      document.getElementById('progresLabel').textContent = n + ' dari ' + total + ' topik selesai';
+      document.getElementById('progresIsi').style.width = (n / total * 100) + '%';
+      document.getElementById('progresBar').setAttribute('aria-valuenow', n);
+    }
+
+    function bukaTopik(i, gulir = true) {
+      resetSemuaVideo();   /* hentikan video topik sebelumnya & siapkan yang baru */
+      tabs.forEach((t, n) => t.setAttribute('aria-selected', n === i));
+      panels.forEach((p, n) => p.hidden = n !== i);
+      if (gulir) window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    tabs.forEach((t, i) => t.addEventListener('click', () => bukaTopik(i)));
+    document.querySelectorAll('.lanjut').forEach(b => b.addEventListener('click', () => bukaTopik(+b.dataset.i)));
+    tombolTandai.forEach(b => b.addEventListener('click', () => {
+      const i = +b.dataset.i;
+      if (selesai.has(i)) selesai.delete(i); else selesai.add(i);
+      simpan();
+      tampilkanStatus();
+    }));
+
+    /* Buka topik sesuai kartu yang dipilih (materi.html?topik=2) */
+    const awal = parseInt(new URLSearchParams(location.search).get('topik'), 10);
+    tampilkanStatus();
+    bukaTopik(awal >= 0 && awal < tabs.length ? awal : 0, false);
+  </script>
+
+</body>
+</html>

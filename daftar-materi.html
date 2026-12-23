@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pilih Materi – UnMute</title>
+  <script src="auth.js" data-wajib></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="wadah">
+      <a href="index.html" class="logo">Un<span>Mute</span></a>
+      <nav aria-label="Navigasi utama">
+        <a href="index.html">Beranda</a>
+        <a href="daftar-materi.html" class="aktif">Materi</a>
+        <a href="daftar-kuis.html">Kuis</a>
+        <a href="berita.html">Berita</a>
+        <a href="diskusi.html">Forum</a>
+        <a href="login.html">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="judul-halaman">
+    <div class="wadah">
+      <h1>Pilih materi</h1>
+      <p>Mulai dari topik pertama, atau langsung ke topik yang ingin kamu pelajari.</p>
+    </div>
+  </section>
+
+  <main class="daftar-wrap">
+    <div class="wadah">
+
+      <div class="ringkas-progres">
+        <div class="progres-label" id="progresLabel">0 dari 5 topik selesai</div>
+        <div class="progres" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="progresBar">
+          <div class="progres-isi" id="progresIsi"></div>
+        </div>
+      </div>
+
+      <div class="kartu-grid">
+
+        <a class="kartu-materi" href="materi.html" data-i="0">
+          <span class="nomor">1</span>
+          <h3>Apa itu kebebasan berpendapat?</h3>
+          <p>Pengertian hak berpendapat dan alasan mengapa hak ini penting dalam negara demokrasi.</p>
+          <div class="meta"><span>± 3 menit baca</span><span class="status">Belum dibaca</span></div>
+        </a>
+
+        <a class="kartu-materi" href="materi2.html" data-i="1">
+          <span class="nomor">2</span>
+          <h3>Perlindungan Demokrasi</h3>
+          <p>UU No.9 Tahun 1998 tentang Kemerdekaan Menyampaikan Pendapat di Muka Umum.</p>
+          <div class="meta"><span>± 4 menit baca</span><span class="status">Belum dibaca</span></div>
+        </a>
+
+        <a class="kartu-materi" href="materi.html?topik=2" data-i="2">
+          <span class="nomor">3</span>
+          <h3>Cara menyampaikan pendapat</h3>
+          <p>Unjuk rasa, pawai, rapat umum, mimbar bebas, dan kewajiban pemberitahuan kepada Polri.</p>
+          <div class="meta"><span>± 4 menit baca</span><span class="status">Belum dibaca</span></div>
+        </a>
+
+        <a class="kartu-materi" href="materi.html?topik=3" data-i="3">
+          <span class="nomor">4</span>
+          <h3>Batasan dan kewajiban</h3>
+          <p>Apa yang boleh dan tidak boleh dilakukan, lengkap dengan contoh yang wajar dan yang melanggar.</p>
+          <div class="meta"><span>± 4 menit baca</span><span class="status">Belum dibaca</span></div>
+        </a>
+
+        <a class="kartu-materi" href="materi.html?topik=4" data-i="4">
+          <span class="nomor">5</span>
+          <h3>Berpendapat di ruang digital</h3>
+          <p>Bijak bermedia sosial, mengenali hoaks, dan memahami aturan UU ITE.</p>
+          <div class="meta"><span>± 3 menit baca</span><span class="status">Belum dibaca</span></div>
+        </a>
+
+        <a class="kartu-materi kartu-kuis" href="kuis.html">
+          <span class="nomor">?</span>
+          <h3>Uji pemahamanmu</h3>
+          <p>Sudah membaca? Jawab 8 soal dan lihat penjelasan di setiap jawaban.</p>
+          <div class="meta"><span>8 soal</span><span>Mulai kuis</span></div>
+        </a>
+
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wadah"><p>UnMute · Media belajar Pendidikan Pancasila dan Kewarganegaraan. Rujukan: UUD 1945 dan UU No. 9 Tahun 1998.</p></div>
+  </footer>
+
+  <script>
+    /* Sapaan di navbar jika sudah login */
+    try {
+      const nama = localStorage.getItem('namaUser');
+      if (nama) document.getElementById('linkMasuk').textContent = 'Halo, ' + nama;
+    } catch (e) {}
+
+    /* Tampilkan status topik yang sudah selesai (disimpan oleh materi.html) */
+    let selesai = [];
+    try { selesai = JSON.parse(localStorage.getItem('topikSelesai') || '[]'); } catch (e) {}
+
+    document.querySelectorAll('.kartu-materi[data-i]').forEach(k => {
+      if (selesai.includes(+k.dataset.i)) {
+        k.classList.add('selesai');
+        k.querySelector('.status').textContent = 'Selesai ✓';
+      }
+    });
+
+    const total = 5;
+    document.getElementById('progresLabel').textContent = selesai.length + ' dari ' + total + ' topik selesai';
+    document.getElementById('progresIsi').style.width = (selesai.length / total * 100) + '%';
+    document.getElementById('progresBar').setAttribute('aria-valuenow', selesai.length);
+  </script>
+</body>
+</html>

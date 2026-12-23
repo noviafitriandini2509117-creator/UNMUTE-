@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Berita Demokrasi – UnMute</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="wadah">
+      <a href="index.html" class="logo">Un<span>Mute</span></a>
+      <nav aria-label="Navigasi utama">
+        <a href="index.html">Beranda</a>
+        <a href="daftar-materi.html">Materi</a>
+        <a href="kuis.html">Kuis</a>
+        <a href="berita.html" class="aktif">Berita</a>
+        <a href="diskusi.html">Diskusi</a>
+        <a href="login.html">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="judul-halaman">
+    <div class="wadah">
+      <h1>Berita demokrasi</h1>
+      <p>Baca berita terkini dan peristiwa penting terdahulu tentang demokrasi dan kebebasan berpendapat.</p>
+    </div>
+  </section>
+
+  <main class="br-wrap">
+    <div class="wadah">
+
+      <div class="br-alat">
+        <div class="br-baris">
+          <input type="search" class="br-cari" id="brCari" placeholder="Cari berita…" aria-label="Cari berita">
+          <select class="br-urut" id="brUrut" aria-label="Urutkan berita">
+            <option value="baru">Terbaru dulu</option>
+            <option value="lama">Terlama dulu</option>
+          </select>
+        </div>
+
+        <div class="br-tab" role="tablist" aria-label="Rentang berita">
+          <button type="button" role="tab" aria-selected="true" data-tab="semua">Semua</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="terkini">Terkini</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="terdahulu">Terdahulu</button>
+        </div>
+
+        <div class="br-kategori" id="brKategori" role="group" aria-label="Filter kategori"></div>
+      </div>
+
+      <p class="br-info" id="brInfo" aria-live="polite"></p>
+      <div class="br-grid" id="brGrid"></div>
+      <div class="br-lagi" id="brLagi" hidden>
+        <button type="button" class="tombol gelap" id="brLagiTombol">Muat lebih banyak</button>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="wadah"><p>UnMute · Media belajar Pendidikan Pancasila dan Kewarganegaraan. Rujukan: UUD 1945 dan UU No. 9 Tahun 1998.</p></div>
+  </footer>
+
+  <script src="berita-data.js"></script>
+  <script>
+    /* ===== Pengaturan ===== */
+    const BATAS_TERKINI_HARI = 365;     /* berita dalam 365 hari terakhir = "Terkini" */
+    const PER_HALAMAN = 6;
+
+    const el = id => document.getElementById(id);
+    let tab = "semua", kategori = "Semua", urut = "baru", cari = "", tampil = PER_HALAMAN;
+
+    function buat(tag, kelas, teks) {
+      const n = document.createElement(tag);
+      if (kelas) n.className = kelas;
+      if (teks !== undefined) n.textContent = teks;
+      return n;
+    }
+    function tanggalIndo(iso) {
+      const d = new Date(iso + "T00:00:00");
+      return d.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+    }
+    function umurHari(iso) {
+      return (HARI_INI - new Date(iso + "T00:00:00")) / 86400000;
+    }
+    const terkini = b => umurHari(b.tanggal) <= BATAS_TERKINI_HARI;
+
+    /* ===== Tombol kategori (dibuat dari data) ===== */
+    function gambarKategori() {
+      const daftar = ["Semua", ...new Set(BERITA.map(b => b.kategori))];
+      const w = el("brKategori");
+      w.innerHTML = "";
+      daftar.forEach(k => {
+        const b = buat("button", "br-chip", k);
+        b.type = "button";
+        b.setAttribute("aria-pressed", k === kategori);
+        b.addEventListener("click", () => { kategori = k; tampil = PER_HALAMAN; gambarKategori(); gambar(); });
+        w.appendChild(b);
+      });
+    }
+
+    /* ===== Gambar daftar berita ===== */
+    function gambar() {
+      const kata = cari.trim().toLowerCase();
+      let hasil = BERITA.filter(b => {
+        if (tab === "terkini" && !terkini(b)) return false;
+        if (tab === "terdahulu" && terkini(b)) return false;
+        if (kategori !== "Semua" && b.kategori !== kategori) return false;
+        if (kata && !(b.judul + " " + b.ringkasan + " " + b.sumber).toLowerCase().includes(kata)) return false;
+        return true;
+      });
+      hasil.sort((a, b) => urut === "baru" ? b.tanggal.localeCompare(a.tanggal) : a.tanggal.localeCompare(b.tanggal));
+
+      const g = el("brGrid");
+      g.innerHTML = "";
+      el("brInfo").textContent = hasil.length + " berita ditemukan";
+
+      if (!hasil.length) {
+        const k = buat("div", "br-kosong");
+        k.appendChild(buat("p", "", "Tidak ada berita yang cocok. Coba ubah kata kunci, kategori, atau rentang waktu."));
+        g.appendChild(k);
+        el("brLagi").hidden = true;
+        return;
+      }
+
+      hasil.slice(0, tampil).forEach(b => {
+        const k = buat("article", "br-kartu");
+
+        const meta = buat("div", "br-meta");
+        meta.appendChild(buat("span", "br-label" + (b.contoh ? " contoh" : ""), b.contoh ? "Contoh · " + b.kategori : b.kategori));
+        meta.appendChild(buat("time", "br-tanggal", tanggalIndo(b.tanggal)));
+        k.appendChild(meta);
+
+        const h = buat("h3");
+        const judulLink = buat("a", "br-judul-link", b.judul);
+        judulLink.href = urlBerita(b);
+        h.appendChild(judulLink);
+        k.appendChild(h);
+        k.appendChild(buat("p", "", b.ringkasan));
+
+        const kaki = buat("div", "br-kaki");
+        kaki.appendChild(buat("span", "", "Sumber: " + b.sumber));
+        const a = buat("span", "br-baca", "Baca selengkapnya →");
+        kaki.appendChild(a);
+        k.appendChild(kaki);
+        g.appendChild(k);
+      });
+
+      el("brLagi").hidden = hasil.length <= tampil;
+    }
+
+    /* ===== Kontrol ===== */
+    document.querySelectorAll(".br-tab button").forEach(b => {
+      b.addEventListener("click", () => {
+        tab = b.dataset.tab; tampil = PER_HALAMAN;
+        document.querySelectorAll(".br-tab button").forEach(x => x.setAttribute("aria-selected", x === b));
+        gambar();
+      });
+    });
+    el("brCari").addEventListener("input", e => { cari = e.target.value; tampil = PER_HALAMAN; gambar(); });
+    el("brUrut").addEventListener("change", e => { urut = e.target.value; gambar(); });
+    el("brLagiTombol").addEventListener("click", () => { tampil += PER_HALAMAN; gambar(); });
+
+    gambarKategori();
+    gambar();
+  </script>
+</body>
+</html>

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kuis – UnMute</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="wadah">
+      <a href="index.html" class="logo">Un<span>Mute</span></a>
+      <nav aria-label="Navigasi utama">
+        <a href="index.html">Beranda</a>
+        <a href="daftar-materi.html">Materi</a>
+        <a href="daftar-kuis.html" class="aktif">Kuis</a>
+        <a href="berita.html">Berita</a>
+        <a href="diskusi.html">Diskusi</a>
+        <a href="login.html" id="linkMasuk">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="judul-halaman">
+    <div class="wadah">
+      <h1 id="judulKuis">Kuis</h1>
+      <p id="deskKuis">Setelah memilih jawaban, kamu langsung melihat jawaban benar beserta penjelasannya.</p>
+    </div>
+  </section>
+
+  <main class="kuis-bg">
+    <!-- Kiri: kartu kuis. Kanan: maskot -->
+    <div class="wadah kuis-layout">
+
+      <div class="kuis-kartu">
+
+        <div class="soal" id="soal">
+          <div class="kuis-atas"><span id="nomor">Soal 1</span><span id="skorSementara">Skor: 0</span></div>
+          <div class="kuis-bar"><div id="kuisBar"></div></div>
+
+          <figure class="gambar-soal" id="figSoal" hidden>
+            <img id="gambarSoal" alt="">
+            <figcaption id="ketGambar"></figcaption>
+          </figure>
+
+          <div class="pertanyaan" id="pertanyaan"></div>
+          <div class="pilihan" id="pilihan"></div>
+          <div class="umpan" id="umpan" hidden aria-live="polite"></div>
+          <div class="kuis-aksi"><button class="tombol gelap" id="lanjutKuis" hidden>Soal berikutnya</button></div>
+        </div>
+
+        <div class="hasil" id="hasil" hidden>
+          <p id="sapaHasil">Skor akhirmu</p>
+          <div class="skor-besar" id="skorAkhir">0</div>
+          <h3 id="hasilJudul"></h3>
+          <p id="hasilPesan"></p>
+          <p id="skorTerbaik" style="font-family:var(--font-judul);font-weight:600"></p>
+          <button class="tombol gelap" id="ulangKuis">Ulangi kuis</button>
+          <a href="daftar-kuis.html" class="tombol kecil pucat" style="margin-left:8px">Pilih kuis lain</a>
+          <p style="margin-top:14px"><a href="daftar-materi.html" class="tautan">Baca materi lagi</a></p>
+        </div>
+
+      </div>
+
+      <!-- MASKOT DI SAMPING KARTU -->
+      <aside class="maskot-samping" aria-hidden="true">
+        <div class="maskot-isi">
+          <div class="maskot-bubble" id="maskotBubble">Hmm, pilih yang mana ya?</div>
+          <img id="maskotSamping" src="images/maskot/berpikir.png" alt="">
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="wadah"><p>UnMute · Media belajar Pendidikan Pancasila dan Kewarganegaraan. Rujukan: UUD 1945 dan UU No. 9 Tahun 1998.</p></div>
+  </footer>
+
+  <script>
+    /* Sapaan di navbar jika sudah login */
+    let namaUser = '';
+    try {
+      namaUser = localStorage.getItem('namaUser') || '';
+      if (namaUser) document.getElementById('linkMasuk').textContent = 'Halo, ' + namaUser;
+    } catch (e) {}
+
+    const el = id => document.getElementById(id);
+
+    /* ===== MASKOT: gambar + gelembung ucapan ===== */
+    const MASKOT = {
+      benar:    { gambar: ['asset/images/maskot/benar-1.png', 'asset/images/maskot/benar-2.png', 'asset/images/maskot/benar-3.png'],
+                  teks:   ['Benar! Keren!', 'Mantap!', 'Tepat sekali!'] },
+      salah:    { gambar: ['asset/images/maskot/salah-1.png', 'asset/images/maskot/salah-2.png','asset/images/maskot/berpikir.png'],
+                  teks:   ['Ups, belum tepat.', 'Baca penjelasannya ya.','Hmm apa ya?'] },
+      berpikir: { gambar: ['asset/images/maskot/berpikir.png'],
+                  teks:   ['Hmm, pilih yang mana ya?', 'Pikirkan baik-baik ya.'] }
+    };
+    const terakhir = {};
+    function acak(daftar, kunci) {
+      let i;
+      do { i = Math.floor(Math.random() * daftar.length); }
+      while (daftar.length > 1 && i === terakhir[kunci]);
+      terakhir[kunci] = i;
+      return daftar[i];
+    }
+    function tampilMaskot(jenis, teksKhusus, gambarKhusus) {
+      const m = MASKOT[jenis];
+      const img = el('maskotSamping');
+      img.style.visibility = 'visible';
+      img.onerror = () => { img.style.visibility = 'hidden'; };   /* file tidak ditemukan */
+      img.src = gambarKhusus || acak(m.gambar, jenis + '-g');
+      el('maskotBubble').textContent = teksKhusus || acak(m.teks, jenis + '-t');
+      /* ulangi animasi muncul */
+      img.classList.remove('ganti'); void img.offsetWidth; img.classList.add('ganti');
+    }
+
+    /* ===== BANK SOAL: ubah / tambah di sini ===== */
+    const S = {
+      pasal28E: { q: 'Kebebasan berpendapat di Indonesia dijamin dalam UUD 1945 pasal …',
+        o: ['Pasal 27 ayat (1)', 'Pasal 28E ayat (3)', 'Pasal 30 ayat (1)', 'Pasal 33 ayat (2)'], a: 1,
+        e: 'Pasal 28E ayat (3) menyatakan setiap orang berhak atas kebebasan berserikat, berkumpul, dan mengeluarkan pendapat.' },
+      uu1998: { q: 'Undang-undang yang mengatur kemerdekaan menyampaikan pendapat di muka umum adalah …',
+        o: ['UU No. 9 Tahun 1998', 'UU No. 20 Tahun 2003', 'UU No. 39 Tahun 1999', 'UU No. 12 Tahun 2011'], a: 0,
+        e: 'UU No. 9 Tahun 1998 mengatur tata cara, hak, dan kewajiban dalam menyampaikan pendapat di muka umum.' },
+      pemberitahuan: { q: 'Berapa lama sebelum kegiatan dimulai, pemberitahuan tertulis kepada Polri harus disampaikan?',
+        o: ['Paling lambat 1 × 24 jam', 'Paling lambat 3 × 24 jam', 'Paling lambat 7 hari', 'Tidak perlu diberitahukan'], a: 1,
+        e: 'Pemberitahuan disampaikan paling lambat 3 × 24 jam sebelum kegiatan dimulai.' },
+      bertanggungjawab: { q: 'Manakah yang termasuk contoh menyampaikan pendapat secara bertanggung jawab?',
+        o: ['Menyebarkan kabar yang belum diperiksa kebenarannya', 'Mengkritik kebijakan disertai data dan usulan solusi', 'Menghina pihak yang berbeda pendapat', 'Merusak fasilitas umum saat aksi'], a: 1,
+        e: 'Kritik yang disertai alasan, data, dan solusi membangun diskusi dan tetap menghormati orang lain.' },
+      kewajiban: { q: 'Salah satu kewajiban orang yang menyampaikan pendapat di muka umum adalah …',
+        o: ['Menghormati hak dan kebebasan orang lain', 'Menutup jalan agar didengar', 'Membawa massa sebanyak mungkin', 'Menolak arahan aparat'], a: 0,
+        e: 'Menghormati hak dan kebebasan orang lain adalah kewajiban pertama yang disebut dalam UU No. 9 Tahun 1998.' },
+      pasal28J: { q: 'Pasal 28J ayat (2) UUD 1945 menjelaskan bahwa hak asasi …',
+        o: ['Tidak boleh dibatasi dengan alasan apa pun', 'Boleh dibatasi dengan undang-undang demi menghormati hak orang lain dan ketertiban umum', 'Hanya berlaku bagi pejabat', 'Hanya berlaku di dunia maya'], a: 1,
+        e: 'Pembatasan harus ditetapkan dengan undang-undang, dengan tujuan menjaga hak orang lain, moral, nilai agama, keamanan, dan ketertiban umum.' },
+      tempat: { q: 'Tempat berikut yang dilarang untuk unjuk rasa menurut UU No. 9 Tahun 1998 adalah …',
+        o: ['Taman kota', 'Lapangan terbuka', 'Rumah sakit', 'Alun-alun'], a: 2,
+        e: 'Rumah sakit, tempat ibadah, instalasi militer, dan objek vital nasional termasuk tempat yang dikecualikan.' },
+      periksa: { q: 'Sebelum membagikan informasi di media sosial, langkah yang paling tepat adalah …',
+        o: ['Langsung membagikan agar cepat viral', 'Memeriksa sumber dan kebenarannya', 'Menambahkan komentar emosional', 'Menunggu orang lain membagikan lebih dulu'], a: 1,
+        e: 'Memeriksa sumber dan tanggal informasi membantu mencegah penyebaran hoaks.' },
+      pasal28F: { q: 'Pasal 28F UUD 1945 menjamin hak setiap orang untuk …',
+        o: ['Berkomunikasi dan memperoleh informasi', 'Memilih pekerjaan', 'Mendapat tempat tinggal', 'Membayar pajak lebih ringan'], a: 0,
+        e: 'Pasal 28F menjamin hak berkomunikasi dan memperoleh informasi untuk mengembangkan diri.' },
+      duham: { q: 'Pasal 19 Deklarasi Universal Hak Asasi Manusia (DUHAM) mengakui hak atas …',
+        o: ['Kebebasan beragama saja', 'Kebebasan berpendapat dan berekspresi', 'Hak memilih presiden', 'Hak memiliki tanah'], a: 1,
+        e: 'DUHAM Pasal 19 menyebut setiap orang berhak atas kebebasan berpendapat dan berekspresi.' },
+      judulUU: { q: 'UU No. 9 Tahun 1998 berjudul …',
+        o: ['Sistem Pendidikan Nasional', 'Hak Asasi Manusia', 'Kemerdekaan Menyampaikan Pendapat di Muka Umum', 'Informasi dan Transaksi Elektronik'], a: 2,
+        e: 'Judul lengkapnya adalah Kemerdekaan Menyampaikan Pendapat di Muka Umum.' },
+      pawai: { q: 'Arak-arakan orang di jalan umum untuk menyampaikan pendapat disebut …',
+        o: ['Rapat umum', 'Mimbar bebas', 'Pawai', 'Musyawarah'], a: 2,
+        e: 'Pawai adalah arak-arakan di jalan umum, salah satu bentuk penyampaian pendapat di muka umum.' },
+      bukanIzin: { q: 'Pemberitahuan tertulis kepada Polri sebelum aksi bertujuan untuk …',
+        o: ['Meminta izin yang bisa ditolak sewenang-wenang', 'Memungut biaya dari peserta', 'Membatasi jumlah peserta', 'Agar aparat dapat membantu pengamanan kegiatan'], a: 3,
+        e: 'Pemberitahuan bukan izin. Tujuannya agar aparat dapat menyiapkan pengamanan dan menjaga ketertiban.' },
+      mimbar: { q: 'Mimbar bebas adalah kegiatan menyampaikan pendapat …',
+        o: ['Secara bebas dan terbuka tanpa tema tertentu', 'Hanya di dalam ruangan tertutup', 'Hanya oleh pejabat', 'Dengan berjalan kaki di jalan raya'], a: 0,
+        e: 'Mimbar bebas dilakukan secara bebas dan terbuka di muka umum tanpa tema tertentu.' },
+      fitnah: { q: 'Tindakan berikut yang melanggar batas berpendapat adalah …',
+        o: ['Menulis surat pembaca', 'Mengikuti diskusi sekolah', 'Menyebarkan fitnah tentang seseorang', 'Memberi saran lewat kotak aduan'], a: 2,
+        e: 'Fitnah merugikan hak orang lain sehingga tidak dilindungi sebagai kebebasan berpendapat.' },
+      kritikVsHina: { q: 'Manakah kalimat yang termasuk kritik, bukan hinaan?',
+        o: ['"Pejabat itu bodoh dan tidak berguna."', '"Kebijakan parkir ini perlu dikaji ulang karena menambah kemacetan."', '"Orang dari kelompok itu pasti pemalas."', '"Siapa pun yang tidak setuju pasti bodoh."'], a: 1,
+        e: 'Kritik menyasar kebijakan atau gagasan dan disertai alasan. Hinaan menyerang pribadi atau kelompok.' },
+      jejak: { q: 'Mengapa kita harus berhati-hati sebelum mengunggah pendapat di media sosial?',
+        o: ['Unggahan otomatis terhapus dalam 1 jam', 'Unggahan hanya dilihat teman dekat', 'Unggahan sulit dihapus sepenuhnya dan dapat dilihat banyak orang', 'Unggahan tidak pernah bisa dilaporkan'], a: 2,
+        e: 'Jejak digital sulit dihapus sepenuhnya, jadi setiap unggahan perlu dipikirkan dampaknya.' },
+      ite: { q: 'Selain UUD 1945 dan UU No. 9 Tahun 1998, aturan yang juga berlaku saat berpendapat di dunia maya adalah …',
+        o: ['UU ITE', 'UU Perkebunan', 'UU Pertambangan', 'UU Penerbangan'], a: 0,
+        e: 'UU ITE mengatur aktivitas di ruang digital, termasuk ketentuan tentang pencemaran nama baik dan ujaran kebencian.' },
+      tigaTanya: { q: 'Tiga pertanyaan yang sebaiknya diajukan sebelum mengunggah adalah …',
+        o: ['Apakah ini viral, lucu, dan banyak disukai?', 'Apakah ini benar, perlu, dan tidak merugikan orang lain?', 'Apakah ini cepat, murah, dan mudah?', 'Apakah ini baru, unik, dan mengejutkan?'], a: 1,
+        e: 'Memeriksa kebenaran, kebutuhan, dan dampak membantu kita berpendapat dengan bijak di media sosial.' }
+    };
+
+    const BANK = {
+      hukum:   { judul: 'Dasar hukum kebebasan berpendapat', desk: 'Uji pemahamanmu tentang UUD 1945, UU No. 9 Tahun 1998, dan DUHAM.',
+                 soal: [S.pasal28E, S.pasal28F, S.duham, S.judulUU, S.pasal28J] },
+      cara:    { judul: 'Cara dan batasan berpendapat', desk: 'Bentuk penyampaian pendapat, kewajiban pemberitahuan, dan hal yang dilarang.',
+                 soal: [S.pawai, S.mimbar, S.bukanIzin, S.tempat, S.fitnah] },
+      digital: { judul: 'Berpendapat di ruang digital', desk: 'Bijak bermedia sosial, membedakan kritik dan hinaan, serta mencegah hoaks.',
+                 soal: [S.periksa, S.kritikVsHina, S.jejak, S.ite, S.tigaTanya] },
+      campur:  { judul: 'Kuis gabungan', desk: 'Soal dari semua topik untuk mengecek pemahamanmu secara menyeluruh.',
+                 soal: [S.pasal28E, S.uu1998, S.pemberitahuan, S.bertanggungjawab, S.kewajiban, S.pasal28J, S.tempat, S.periksa] }
+    };
+
+    /* ===== Pilih kuis dari alamat: kuis.html?kuis=hukum ===== */
+    const kunci = new URLSearchParams(location.search).get('kuis');
+    if (!BANK[kunci]) { location.replace('daftar-kuis.html'); }
+    const kuis = BANK[kunci] || BANK.campur;
+    const soal = kuis.soal;
+
+    el('judulKuis').textContent = kuis.judul;
+    el('deskKuis').textContent = kuis.desk + ' (' + soal.length + ' soal)';
+    document.title = kuis.judul + ' – UnMute';
+
+    let idx = 0, skor = 0, terjawab = false;
+
+    function tampilSoal() {
+      const s = soal[idx];
+      terjawab = false;
+      el('nomor').textContent = 'Soal ' + (idx + 1) + ' dari ' + soal.length;
+      el('skorSementara').textContent = 'Skor: ' + Math.round(skor);
+      el('kuisBar').style.width = (idx / soal.length * 100) + '%';
+      el('pertanyaan').textContent = s.q;
+
+      /* gambar soal (opsional): isi kolom gambar, alt, ket pada soal */
+      const fig = el('figSoal'), img = el('gambarSoal');
+      img.onerror = () => { fig.hidden = true; };
+      if (s.gambar) {
+        img.src = s.gambar; img.alt = s.alt || ''; el('ketGambar').textContent = s.ket || ''; fig.hidden = false;
+      } else { img.removeAttribute('src'); fig.hidden = true; }
+
+      el('umpan').hidden = true;
+      el('lanjutKuis').hidden = true;
+      el('lanjutKuis').textContent = idx === soal.length - 1 ? 'Lihat hasil' : 'Soal berikutnya';
+      el('pilihan').innerHTML = '';
+      s.o.forEach((teks, n) => {
+        const b = document.createElement('button');
+        b.className = 'opsi';
+        b.textContent = String.fromCharCode(65 + n) + '. ' + teks;
+        b.addEventListener('click', () => jawab(n));
+        el('pilihan').appendChild(b);
+      });
+
+      tampilMaskot('berpikir');          /* maskot berpikir saat soal baru muncul */
+    }
+
+    function jawab(n) {
+      if (terjawab) return;
+      terjawab = true;
+      const s = soal[idx], opsi = el('pilihan').children, benar = n === s.a;
+      for (const o of opsi) o.disabled = true;
+      opsi[s.a].classList.add('benar');
+      if (benar) skor += 100 / soal.length; else opsi[n].classList.add('salah');
+      const u = el('umpan');
+      u.className = 'umpan ' + (benar ? 'benar' : 'salah');
+      u.innerHTML = '<strong>' + (benar ? 'Benar!' : 'Belum tepat.') + '</strong> ' + s.e;
+      u.hidden = false;
+      el('skorSementara').textContent = 'Skor: ' + Math.round(skor);
+      el('lanjutKuis').hidden = false;
+      el('lanjutKuis').focus();
+
+      tampilMaskot(benar ? 'benar' : 'salah');   /* maskot muncul di samping kartu */
+    }
+
+    /* Simpan skor terbaik per kuis (dibaca oleh daftar-kuis.html) */
+    function simpanSkor(nilai) {
+      let data = {};
+      try { data = JSON.parse(localStorage.getItem('skorKuis') || '{}'); } catch (e) {}
+      const lama = typeof data[kunci] === 'number' ? data[kunci] : 0;
+      data[kunci] = Math.max(lama, nilai);
+      try { localStorage.setItem('skorKuis', JSON.stringify(data)); } catch (e) {}
+      return data[kunci];
+    }
+
+    function tampilHasil() {
+      const nilai = Math.round(skor);
+      el('soal').hidden = true;
+      el('hasil').hidden = false;
+      el('sapaHasil').textContent = namaUser ? 'Skor akhir ' + namaUser : 'Skor akhirmu';
+      el('skorAkhir').textContent = nilai;
+      let judul, pesan;
+      if (nilai >= 85) {judul = 'Luar biasa!'; pesan = 'Kamu sudah memahami hak dan kewajiban dalam berpendapat dengan sangat baik.'; gambar= 'asset/images/maskot/benar-2.png'}
+      else if (nilai >= 60) { judul = 'Bagus, sedikit lagi!'; pesan = 'Pemahamanmu sudah baik. Baca ulang topik yang masih terasa kurang, lalu coba lagi.'; gambar='asset/images/maskot/berpikir.png'}
+      else { judul = 'Ayo belajar lagi'; pesan = 'Tidak apa-apa. Baca ulang materinya dengan teliti, lalu ulangi kuis ini.'; }
+      el('hasilJudul').textContent = judul;
+      el('hasilPesan').textContent = pesan;
+      el('skorTerbaik').textContent = 'Skor terbaik di kuis ini: ' + simpanSkor(nilai);
+
+      /* maskot sesuai skor */
+      if (nilai >= 85) tampilMaskot('benar', judul, 'images/maskot/benar-1.png');
+      else if (nilai >= 60) tampilMaskot('benar', judul, 'images/maskot/benar-2.png');
+      else tampilMaskot('berpikir', judul);
+    }
+
+    el('lanjutKuis').addEventListener('click', () => {
+      idx++;
+      if (idx >= soal.length) { el('kuisBar').style.width = '100%'; tampilHasil(); } else tampilSoal();
+    });
+    el('ulangKuis').addEventListener('click', () => {
+      idx = 0; skor = 0;
+      el('hasil').hidden = true; el('soal').hidden = false;
+      tampilSoal();
+    });
+
+    tampilSoal();
+  </script>
+</body>
+</html>

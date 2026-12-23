@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Masuk – UnMute</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="wadah">
+      <a href="index.html" class="logo">Un<span>Mute</span></a>
+      <nav aria-label="Navigasi utama">
+        <a href="index.html">Beranda</a>
+        <a href="daftar-materi.html">Materi</a>
+        <a href="daftar-kuis.html">Kuis</a>
+        <a href="berita.html">Berita</a>
+        <a href="diskusi.html">Forum</a>
+        <a href="login.html" class="aktif">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="login-bg">
+    <div class="wadah login-grid">
+
+      <div class="intro">
+        <h1>Masuk untuk mulai belajar.</h1>
+        <p>Cukup pakai email dan kata sandi. Belum punya akun? Pilih tab Daftar, tidak sampai satu menit.</p>
+      </div>
+
+      <div class="login-kartu">
+        <form id="formLogin" novalidate>
+          <div class="tab-login" role="tablist">
+            <button type="button" role="tab" id="tabMasuk" aria-selected="true">Masuk</button>
+            <button type="button" role="tab" id="tabDaftar" aria-selected="false">Daftar</button>
+          </div>
+
+          <div class="pesan-sukses" id="sukses" hidden aria-live="polite"></div>
+          <div class="pesan-error umum" id="errUmum" aria-live="polite"></div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" autocomplete="email" placeholder="nama@email.com">
+            <div class="pesan-error" id="errEmail"></div>
+          </div>
+          <div class="field">
+            <label for="sandi">Kata sandi</label>
+            <input type="password" id="sandi" autocomplete="current-password" placeholder="Minimal 6 karakter">
+            <div class="pesan-error" id="errSandi"></div>
+          </div>
+          <div class="field" id="fieldUlang" hidden>
+            <label for="ulang">Ulangi kata sandi</label>
+            <input type="password" id="ulang" autocomplete="new-password" placeholder="Ketik ulang kata sandi">
+            <div class="pesan-error" id="errUlang"></div>
+          </div>
+
+          <button type="button" class="link-kecil" id="lupa">Lupa kata sandi?</button>
+          <button type="submit" class="tombol gelap" id="tombolKirim">Masuk</button>
+        </form>
+
+        <div class="sudah-masuk" id="sudahMasuk" hidden>
+          <h2 id="sapa">Halo!</h2>
+          <p style="margin-inline:auto">Kamu sudah masuk. Lanjutkan belajar atau keluar dari akun.</p>
+          <a href="daftar-materi.html" class="tombol gelap">Buka materi</a>
+          <button type="button" class="tombol pucat" id="keluar">Keluar</button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="wadah"><p>SUnMute · Media belajar Pendidikan Pancasila dan Kewarganegaraan. Rujukan: UUD 1945 dan UU No. 9 Tahun 1998.</p></div>
+  </footer>
+
+ <script>
+  const el = id => document.getElementById(id);
+  let mode = 'masuk';
+  let sedangKirim = false;
+  let auth = null;
+  let fb = null;
+
+  /* ---------- tujuan setelah login ---------- */
+  function tujuan() {
+    const p = new URLSearchParams(location.search).get('lanjut') || '';
+    return /^[a-z-]+\.html(\?[\w=&-]*)?$/i.test(p) ? p : 'daftar-materi.html';
+  }
+
+  /* ---------- tampilan ---------- */
+  function bersihkan() {
+    ['errEmail', 'errSandi', 'errUlang', 'errUmum'].forEach(id => el(id).textContent = '');
+    ['email', 'sandi', 'ulang'].forEach(id => el(id).classList.remove('error'));
+    el('sukses').hidden = true;
+  }
+  function galat(idInput, idPesan, teks) {
+    el(idPesan).textContent = teks;
+    if (idInput) el(idInput).classList.add('error');
+  }
+  function ubahMode(m) {
+    mode = m;
+    bersihkan();
+    el('tabMasuk').setAttribute('aria-selected', m === 'masuk');
+    el('tabDaftar').setAttribute('aria-selected', m === 'daftar');
+    el('fieldUlang').hidden = m === 'masuk';
+    el('lupa').hidden = m === 'daftar';
+    el('tombolKirim').textContent = m === 'masuk' ? 'Masuk' : 'Buat akun';
+    el('sandi').autocomplete = m === 'masuk' ? 'current-password' : 'new-password';
+  }
+
+  function pesanFirebase(kode) {
+    switch (kode) {
+      case 'auth/invalid-email':          return galat('email', 'errEmail', 'Format email tidak valid.');
+      case 'auth/email-already-in-use':   return galat('email', 'errEmail', 'Email ini sudah terdaftar. Pindah ke tab Masuk.');
+      case 'auth/weak-password':          return galat('sandi', 'errSandi', 'Kata sandi terlalu lemah. Gunakan minimal 6 karakter.');
+      case 'auth/invalid-credential':
+      case 'auth/user-not-found':
+      case 'auth/wrong-password':         return galat(null, 'errUmum', 'Email atau kata sandi salah.');
+      case 'auth/too-many-requests':      return galat(null, 'errUmum', 'Terlalu banyak percobaan. Coba lagi beberapa menit lagi.');
+      case 'auth/network-request-failed': return galat(null, 'errUmum', 'Tidak ada koneksi internet.');
+      case 'auth/operation-not-allowed':  return galat(null, 'errUmum', 'Login Email/Password belum diaktifkan di Firebase Console (Authentication → Sign-in method).');
+      case 'auth/unauthorized-domain':    return galat(null, 'errUmum', 'Domain ini belum didaftarkan di Firebase (Authentication → Settings → Authorized domains).');
+      case 'auth/invalid-api-key':
+      case 'auth/api-key-not-valid.-please-pass-a-valid-api-key.':
+                                          return galat(null, 'errUmum', 'apiKey di firebase-config.js belum diisi dengan benar.');
+      default:                            return galat(null, 'errUmum', 'Terjadi kesalahan (' + kode + ').');
+    }
+  }
+
+  /* ---------- tab: langsung aktif, tidak bergantung Firebase ---------- */
+  el('tabMasuk').addEventListener('click', () => ubahMode('masuk'));
+  el('tabDaftar').addEventListener('click', () => ubahMode('daftar'));
+  ubahMode('masuk');
+
+  /* ---------- muat Firebase ---------- */
+  async function muatFirebase() {
+    if (location.protocol === 'file:') {
+      galat(null, 'errUmum', 'Halaman dibuka lewat file://. Buka lewat Live Server (http://127.0.0.1:5500) agar login berfungsi.');
+      return false;
+    }
+    try {
+      const cfg = await import('./firebase-config.js');
+      fb = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js');
+      auth = cfg.auth;
+
+      fb.onAuthStateChanged(auth, user => {
+        if (user) {
+          const nama = user.email.split('@')[0];
+          try { localStorage.setItem('namaUser', nama); } catch (e) {}
+          if (sedangKirim) { location.href = tujuan(); return; }
+          el('formLogin').hidden = true;
+          el('sudahMasuk').hidden = false;
+          el('sapa').textContent = 'Halo, ' + nama + '!';
+          el('linkMasuk').textContent = 'Halo, ' + nama;
+        } else {
+          try { localStorage.removeItem('namaUser'); } catch (e) {}
+          el('formLogin').hidden = false;
+          el('sudahMasuk').hidden = true;
+          el('linkMasuk').textContent = 'Masuk';
+        }
+      });
+      return true;
+    } catch (err) {
+      console.error('Gagal memuat Firebase:', err);
+      galat(null, 'errUmum', 'Firebase gagal dimuat. Pastikan file firebase-config.js ada di folder yang sama, isinya benar, dan kamu terhubung ke internet.');
+      return false;
+    }
+  }
+  const siap = muatFirebase();
+
+  /* ---------- masuk / daftar ---------- */
+  el('formLogin').addEventListener('submit', async e => {
+    e.preventDefault();
+    bersihkan();
+
+    const email = el('email').value.trim();
+    const sandi = el('sandi').value;
+    let valid = true;
+
+    if (!email) { galat('email', 'errEmail', 'Isi email kamu.'); valid = false; }
+    else if (!/^\S+@\S+\.\S+$/.test(email)) { galat('email', 'errEmail', 'Format email tidak valid.'); valid = false; }
+    if (sandi.length < 6) { galat('sandi', 'errSandi', 'Kata sandi minimal 6 karakter.'); valid = false; }
+    if (mode === 'daftar' && valid && el('ulang').value !== sandi) { galat('ulang', 'errUlang', 'Kata sandi tidak sama.'); valid = false; }
+    if (!valid) return;
+
+    if (!(await siap)) return;   // Firebase belum siap, pesan sudah ditampilkan
+
+    el('tombolKirim').disabled = true;
+    sedangKirim = true;
+    try {
+      if (mode === 'daftar') await fb.createUserWithEmailAndPassword(auth, email, sandi);
+      else await fb.signInWithEmailAndPassword(auth, email, sandi);
+      /* onAuthStateChanged mengarahkan ke halaman tujuan */
+    } catch (err) {
+      sedangKirim = false;
+      console.error(err);
+      pesanFirebase(err.code);
+    }
+    el('tombolKirim').disabled = false;
+  });
+
+  /* ---------- lupa kata sandi ---------- */
+  el('lupa').addEventListener('click', async () => {
+    bersihkan();
+    const email = el('email').value.trim();
+    if (!/^\S+@\S+\.\S+$/.test(email)) { galat('email', 'errEmail', 'Isi email yang valid dulu, lalu klik Lupa kata sandi.'); return; }
+    if (!(await siap)) return;
+    try {
+      await fb.sendPasswordResetEmail(auth, email);
+      el('sukses').textContent = 'Jika email itu terdaftar, tautan untuk mengatur ulang kata sandi sudah dikirim. Cek juga folder spam.';
+      el('sukses').hidden = false;
+    } catch (err) {
+      pesanFirebase(err.code);
+    }
+  });
+
+  /* ---------- keluar ---------- */
+  el('keluar').addEventListener('click', async () => {
+    if (await siap) fb.signOut(auth);
+  });
+</script>
+</body>
+</html>

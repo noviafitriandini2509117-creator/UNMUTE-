@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UnMute – Belajar Hak Kebebasan Berpendapat</title>
+  <meta name="description" content="Media belajar interaktif tentang hak kebebasan berpendapat di Indonesia.">
+  <script src="auth.js"></script> 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="wadah">
+      <a href="index.html" class="logo">Un<span>Mute</span></a>
+      <nav aria-label="Navigasi utama">
+        <a href="index.html" class="aktif">Beranda</a>
+        <a href="daftar-materi.html">Materi</a>
+        <a href="daftar-kuis.html">Kuis</a>
+        <a href="berita.html">Berita</a>
+        <a href="diskusi.html">Forum</a>
+        <a href="login.html">Login</a>
+      </nav>
+    </div>
+  </header>
+  
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wadah hero-grid">
+        <div class="hero-teks">
+          <h1>Setiap warga berhak bersuara.</h1>
+          <p>Pelajari apa yang dijamin hukum, di mana batasnya, dan bagaimana menyampaikan pendapat dengan bertanggung jawab. Baca materinya, lalu uji pemahamanmu lewat kuis.</p>
+          <div class="hero-aksi">
+            <a href="daftar-materi.html" class="tombol">Mulai membaca</a>
+            <a href="daftar-kuis.html" class="tombol garis">Langsung ke kuis</a>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="gelembung">
+            “Setiap orang berhak atas kebebasan berserikat, berkumpul, dan mengeluarkan pendapat.”
+            <small>UUD 1945 Pasal 28E ayat (3)</small>
+          </div>
+          <div class="gelembung balas">Bebas, tapi tetap menghormati hak orang lain.</div>
+        </div>
+      </div>
+    </section>
+
+<!-- BERITA -->
+<section class="seksi berita-home" id="berita">
+  <div class="wadah">
+    <div class="bh-atas">
+      <h2 class="seksi-judul">Berita demokrasi</h2>
+      <p class="seksi-intro">Ikuti perkembangan terkini dan peristiwa penting tentang demokrasi dan kebebasan berpendapat.</p>
+    </div>
+
+    <div class="bh-grid" id="bhGrid" aria-live="polite"></div>
+
+    <div class="bh-aksi">
+      <a href="berita.html" class="tombol">Jelajahi berita terkini dan terdahulu</a>
+    </div>
+  </div>
+</section>
+
+    <!-- FITUR -->
+    <section class="seksi">
+      <div class="wadah">
+        <h2 class="seksi-judul">Cara belajar di sini</h2>
+        <p class="seksi-intro">Dua langkah sederhana: pahami dulu, lalu uji.</p>
+
+        <div class="fitur-grid">
+          <article class="fitur">
+            <h3>Materi bacaan</h3>
+            <p>Lima topik singkat, mulai dari pengertian sampai etika berpendapat di media sosial. Tandai topik yang sudah selesai dan pantau progresmu.</p>
+            <a href="daftar-materi.html" class="tautan">Buka materi</a>
+          </article>
+          <article class="fitur fitur-kuning">
+            <h3>Kuis interaktif</h3>
+            <p>Delapan soal dengan umpan balik langsung. Setiap jawaban disertai penjelasan, jadi kamu tahu alasannya, bukan hanya benar atau salahnya.</p>
+            <a href="daftar-kuis.html" class="tautan">Mulai kuis</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOPIK -->
+    <section class="seksi topik-bg">
+      <div class="wadah topik-grid">
+        <div>
+          <h2 class="seksi-judul">Yang akan kamu pelajari</h2>
+          <p class="seksi-intro">Materi disusun berurutan, dari dasar sampai penerapan sehari-hari.</p>
+          <a href="daftar-materi.html" class="tombol gelap">Lihat semua materi</a>
+        </div>
+        <ol class="daftar-topik">
+          <li><strong>Apa itu kebebasan berpendapat?</strong><span>Pengertian dan alasan hak ini penting dalam demokrasi.</span></li>
+          <li><strong>Dasar hukumnya</strong><span>UUD 1945 dan UU No. 9 Tahun 1998.</span></li>
+          <li><strong>Cara menyampaikan pendapat</strong><span>Unjuk rasa, pawai, rapat umum, dan mimbar bebas.</span></li>
+          <li><strong>Batasan dan kewajiban</strong><span>Apa yang boleh dan tidak boleh dilakukan.</span></li>
+          <li><strong>Berpendapat di ruang digital</strong><span>Bijak bermedia sosial dan menghindari hoaks.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- AJAKAN -->
+    <section class="ajakan">
+      <div class="wadah">
+        <h2>Sudah paham? Buktikan lewat kuis.</h2>
+        <a href="daftar-kuis.html" class="tombol">Mulai kuis sekarang</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="wadah">
+      <p>UnMute · Media belajar Pendidikan Pancasila dan Kewarganegaraan. Rujukan: UUD 1945 dan UU No. 9 Tahun 1998.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
+
+
+
+<script src="berita-data.js"></script>
+<script>
+  /* Tiga berita terbaru untuk homepage */
+  (function () {
+    const g = document.getElementById("bhGrid");
+    if (!g) return;
+
+    function buat(tag, kelas, teks) {
+      const n = document.createElement(tag);
+      if (kelas) n.className = kelas;
+      if (teks !== undefined) n.textContent = teks;
+      return n;
+    }
+    function tanggalIndo(iso) {
+      return new Date(iso + "T00:00:00").toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+    }
+    function pesan(teks) {
+      const k = buat("div", "bh-pesan");
+      k.appendChild(buat("p", "", teks));
+      g.appendChild(k);
+    }
+
+    if (typeof BERITA === "undefined") {
+      pesan("Berita belum bisa dimuat. Pastikan file berita-data.js ada di folder yang sama dengan index.html.");
+      return;
+    }
+
+    [...BERITA]
+      .sort((a, b) => b.tanggal.localeCompare(a.tanggal))
+      .slice(0, 3)
+      .forEach(b => {
+        const kartu = buat("article", "bh-kartu");
+
+        /* Gambar berita, atau blok pengganti jika tidak ada / gagal dimuat */
+        const foto = buat("div", "bh-gambar");
+        function gambarPengganti() {
+          foto.innerHTML = "";
+          foto.classList.add("tanpa");
+          foto.appendChild(buat("span", "", b.kategori));
+        }
+        if (b.gambar) {
+          const img = document.createElement("img");
+          img.src = b.gambar;
+          img.alt = b.alt || ("Ilustrasi berita: " + b.judul);
+          img.loading = "lazy";
+          img.addEventListener("error", gambarPengganti);
+          foto.appendChild(img);
+        } else {
+          gambarPengganti();
+        }
+        kartu.appendChild(foto);
+
+        const isi = buat("div", "bh-isi");
+
+        const meta = buat("div", "bh-meta");
+        meta.appendChild(buat("span", "bh-label" + (b.contoh ? " contoh" : ""), b.contoh ? "Contoh · " + b.kategori : b.kategori));
+        meta.appendChild(buat("time", "bh-tanggal", tanggalIndo(b.tanggal)));
+        isi.appendChild(meta);
+
+        isi.appendChild(buat("h3", "", b.judul));
+        isi.appendChild(buat("p", "", b.ringkasan));
+
+        /* Tombol Baca berita: ke sumber aslinya, atau ke halaman Berita bila link kosong */
+        const baca = buat("a", "tombol gelap kecil", "Baca berita");
+        baca.href = urlBerita(b);
+        isi.appendChild(baca);
+
+        kartu.appendChild(isi);
+        g.appendChild(kartu);
+      });
+  })();
+</script>

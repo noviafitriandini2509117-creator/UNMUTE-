@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detail Berita – UnMute</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="wadah">
+      <a href="index.html" class="logo">Un<span>Mute</span></a>
+      <nav aria-label="Navigasi utama">
+        <a href="index.html">Beranda</a>
+        <a href="daftar-materi.html">Materi</a>
+        <a href="daftar-kuis.html">Kuis</a>
+        <a href="berita.html" class="aktif">Berita</a>
+        <a href="diskusi.html">Diskusi</a>
+        <a href="login.html" id="linkMasuk">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Judul berita -->
+  <section class="judul-halaman">
+    <div class="wadah bd-kolom">
+      <a href="berita.html" class="bd-kembali">← Kembali ke daftar berita</a>
+      <span class="bd-label" id="bdLabel" hidden></span>
+      <h1 id="bdJudul">Memuat berita…</h1>
+      <p id="bdMeta"></p>
+    </div>
+  </section>
+
+  <!-- Isi berita -->
+  <main class="bd-wrap">
+    <div class="wadah bd-kolom">
+
+      <article class="bd-artikel" id="bdArtikel" hidden>
+        <figure class="bd-gambar" id="bdFig" hidden>
+          <img id="bdImg" alt="">
+          <figcaption id="bdKet"></figcaption>
+        </figure>
+
+        <div class="bd-isi" id="bdIsi"></div>
+
+        <div class="bd-info">
+          <h2>Informasi berita</h2>
+          <dl>
+            <div><dt>Sumber</dt><dd id="bdSumber"></dd></div>
+            <div><dt>Tanggal rilis</dt><dd id="bdTanggal"></dd></div>
+            <div id="bdLinkBaris" hidden><dt>Artikel asli</dt><dd><a id="bdLinkAsli" target="_blank" rel="noopener noreferrer"></a></dd></div>
+          </dl>
+          <div class="bd-aksi" id="bdAksi"></div>
+        </div>
+      </article>
+
+      <div class="bd-tidakada" id="bdTidakAda" hidden>
+        <p>Berita yang kamu cari tidak ditemukan atau sudah dihapus.</p>
+        <p><a href="berita.html" class="tombol gelap kecil">Lihat semua berita</a></p>
+      </div>
+    </div>
+
+    <!-- Berita lainnya -->
+    <section class="bd-lain" id="bdLain" hidden>
+      <div class="wadah">
+        <h2>Berita lainnya</h2>
+        <div class="bd-grid" id="bdGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wadah"><p>UnMute · Media belajar Pendidikan Pancasila dan Kewarganegaraan. Rujukan: UUD 1945 dan UU No. 9 Tahun 1998.</p></div>
+  </footer>
+
+  <script src="berita-data.js"></script>
+  <script>
+    const el = id => document.getElementById(id);
+    function buat(tag, kelas, teks) {
+      const n = document.createElement(tag);
+      if (kelas) n.className = kelas;
+      if (teks !== undefined) n.textContent = teks;
+      return n;
+    }
+    function tanggalIndo(iso) {
+      return new Date(iso + "T00:00:00").toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+    }
+
+    /* Sapaan di navbar jika sudah login */
+    try {
+      const nama = localStorage.getItem("namaUser");
+      if (nama) el("linkMasuk").textContent = "Halo, " + nama;
+    } catch (e) {}
+
+    /* ===== Cari berita dari alamat: berita-detail.html?id=uu-9-1998 ===== */
+    const id = new URLSearchParams(location.search).get("id");
+    const berita = (typeof BERITA !== "undefined") ? BERITA.find(b => b.id === id) : null;
+
+    if (!berita) {
+      el("bdJudul").textContent = "Berita tidak ditemukan";
+      el("bdTidakAda").hidden = false;
+    } else {
+      document.title = berita.judul + " – UnMute";
+      el("bdLabel").textContent = (berita.contoh ? "Contoh · " : "") + berita.kategori;
+      el("bdLabel").hidden = false;
+      el("bdJudul").textContent = berita.judul;
+      el("bdMeta").textContent = tanggalIndo(berita.tanggal) + " · Sumber: " + berita.sumber;
+
+      /* gambar (opsional) */
+      if (berita.gambar) {
+        const img = el("bdImg");
+        img.onerror = () => { el("bdFig").hidden = true; };
+        img.src = berita.gambar;
+        img.alt = berita.alt || ("Ilustrasi berita: " + berita.judul);
+        el("bdKet").textContent = berita.alt || "";
+        el("bdFig").hidden = false;
+      }
+
+      /* isi berita */
+      const paragraf = (berita.isi && berita.isi.length) ? berita.isi : [berita.ringkasan];
+      paragraf.forEach(t => el("bdIsi").appendChild(buat("p", "", t)));
+
+      /* sumber + tombol */
+      el("bdSumber").textContent = berita.sumber;
+      el("bdTanggal").textContent = tanggalIndo(berita.tanggal);
+      if (berita.link) {
+        const la = el("bdLinkAsli");
+        la.href = berita.link;
+        la.textContent = berita.link;
+        el("bdLinkBaris").hidden = false;
+      }
+      if (berita.link) {
+        const a = buat("a", "tombol gelap kecil", "Baca di sumber asli");
+        a.href = berita.link; a.target = "_blank"; a.rel = "noopener noreferrer";
+        el("bdAksi").appendChild(a);
+      }
+      if (berita.materi) {
+        const m = buat("a", "tombol pucat kecil", "Pelajari materinya");
+        m.href = berita.materi;
+        el("bdAksi").appendChild(m);
+      }
+      el("bdArtikel").hidden = false;
+
+      /* berita lainnya: kategori sama dulu, lalu yang terbaru */
+      const lain = BERITA.filter(b => b.id !== berita.id);
+      const sama = lain.filter(b => b.kategori === berita.kategori);
+      const sisa = lain.filter(b => b.kategori !== berita.kategori);
+      const urut = (a, b) => b.tanggal.localeCompare(a.tanggal);
+      const pilihan = [...sama.sort(urut), ...sisa.sort(urut)].slice(0, 3);
+
+      pilihan.forEach(b => {
+        const k = buat("a", "bd-kartu");
+        k.href = urlBerita(b);
+        k.appendChild(buat("span", "bd-kartu-label", (b.contoh ? "Contoh · " : "") + b.kategori));
+        k.appendChild(buat("h3", "", b.judul));
+        k.appendChild(buat("time", "bd-kartu-tgl", tanggalIndo(b.tanggal)));
+        el("bdGrid").appendChild(k);
+      });
+      el("bdLain").hidden = pilihan.length === 0;
+    }
+  </script>
+</body>
+</html>

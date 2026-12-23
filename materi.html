@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Materi – UnMute</title>
+  <script src="auth.js" data-wajib></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="wadah">
+      <a href="index.html" class="logo">Un<span>Mute</span></a>
+      <nav aria-label="Navigasi utama">
+        <a href="index.html">Beranda</a>
+        <a href="daftar-materi.html" class="aktif">Materi</a>
+        <a href="daftar-kuis.html">Kuis</a>
+        <a href="berita.html">Berita</a>
+        <a href="diskusi.html">Forum</a>
+        <a href="login.html">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="judul-halaman">
+    <div class="wadah">
+      <h1>Materi bacaan</h1>
+      <p>Pilih topik di samping, tonton videonya, baca, lalu tandai yang sudah selesai.</p>
+    </div>
+  </section>
+
+  <main class="seksi">
+    <div class="wadah">
+
+      <div class="progres-wadah">
+        <div class="progres-label" id="progresLabel">0 dari 5 topik selesai</div>
+        <div class="progres" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="progresBar">
+          <div class="progres-isi" id="progresIsi"></div>
+        </div>
+      </div>
+
+      <div class="materi-grid">
+        <ul class="tab-list" role="tablist" aria-label="Daftar topik materi">
+          <li><button class="topik-btn" role="tab" aria-selected="true" aria-controls="t0" id="tab0">Pengantar <span class="centang">✓</span></button></li>
+          <li><button class="topik-btn" role="tab" aria-selected="false" aria-controls="t1" id="tab1">Dasar hukumnya <span class="centang">✓</span></button></li>
+          <li><button class="topik-btn" role="tab" aria-selected="false" aria-controls="t2" id="tab2">Cara menyampaikan pendapat <span class="centang">✓</span></button></li>
+          <li><button class="topik-btn" role="tab" aria-selected="false" aria-controls="t3" id="tab3">Batasan dan kewajiban <span class="centang">✓</span></button></li>
+          <li><button class="topik-btn" role="tab" aria-selected="false" aria-controls="t4" id="tab4">Berpendapat di ruang digital <span class="centang">✓</span></button></li>
+        </ul>
+
+        <div>
+
+          <!-- ===== Topik 1 ===== -->
+          <article class="panel" role="tabpanel" id="t0" aria-labelledby="tab0">
+            <h3>Apa itu kebebasan berpendapat?</h3>
+
+            <div class="video-box">
+              <h4 class="video-judul">Video materi</h4>
+              <div class="video-bingkai" data-video="https://youtu.be/HOasZwybaig?si=Ge_Hzkmie3bUuEdo" data-judul="Apa itu kebebasan berpendapat?"></div>
+              <p class="video-ket">Sumber: YouTube</p>
+            </div>
+
+            <p>Kebebasan berpendapat adalah hak setiap orang untuk menyampaikan pikiran, gagasan, kritik, maupun saran, baik secara lisan, tulisan, maupun melalui media lain, tanpa rasa takut dan tekanan.</p>
+            <div class="kutipan"><p><strong>Mengapa penting?</strong> Dalam negara demokrasi, pendapat warga menjadi bahan bagi pemerintah untuk memperbaiki kebijakan. Tanpa kebebasan ini, kekuasaan sulit diawasi.</p></div>
+            <p>Hak ini juga diakui dunia. Deklarasi Universal Hak Asasi Manusia (DUHAM) Pasal 19 menyebut bahwa setiap orang berhak atas kebebasan berpendapat dan berekspresi.</p>
+            <ul>
+              <li>Berpendapat berarti menyampaikan gagasan, bukan menyerang pribadi orang lain.</li>
+              <li>Kritik yang baik disertai alasan dan, bila bisa, solusi.</li>
+              <li>Mendengarkan pendapat yang berbeda adalah bagian dari kebebasan itu sendiri.</li>
+            </ul>
+            <div class="panel-nav">
+              <span></span>
+              <div><button class="tombol kecil pucat tandai" data-i="0">Tandai selesai</button> <button class="tombol kecil gelap lanjut" data-i="1">Topik berikutnya</button></div>
+            </div>
+          </article>
+
+          <!-- ===== Topik 2 ===== -->
+          <article class="panel" role="tabpanel" id="t1" aria-labelledby="tab1" hidden>
+            <h3>Dasar hukumnya</h3>
+
+            <div class="video-box">
+              <h4 class="video-judul">Video materi</h4>
+              <!-- Isi data-video dengan link YouTube; jika dikosongkan, kotak video disembunyikan -->
+              <div class="video-bingkai" data-video="" data-judul="Dasar hukum kebebasan berpendapat"></div>
+              <p class="video-ket">Sumber: YouTube</p>
+            </div>
+
+            <p>Di Indonesia, hak ini dijamin oleh konstitusi dan undang-undang.</p>
+            <div class="kutipan"><p><strong>UUD 1945 Pasal 28E ayat (3).</strong> Setiap orang berhak atas kebebasan berserikat, berkumpul, dan mengeluarkan pendapat.</p></div>
+            <div class="kutipan"><p><strong>UUD 1945 Pasal 28F.</strong> Setiap orang berhak berkomunikasi dan memperoleh informasi untuk mengembangkan dirinya.</p></div>
+            <div class="kutipan"><p><strong>UU No. 9 Tahun 1998.</strong> Mengatur kemerdekaan menyampaikan pendapat di muka umum, termasuk tata cara dan kewajiban penyelenggaranya.</p></div>
+            <div class="kotak-info"><p><strong>Catatan:</strong> Pasal 28J ayat (2) UUD 1945 menegaskan bahwa hak boleh dibatasi dengan undang-undang demi menghormati hak orang lain, moral, nilai agama, keamanan, dan ketertiban umum.</p></div>
+            <div class="panel-nav">
+              <button class="tombol kecil pucat lanjut" data-i="0">Sebelumnya</button>
+              <div><button class="tombol kecil pucat tandai" data-i="1">Tandai selesai</button> <button class="tombol kecil gelap lanjut" data-i="2">Topik berikutnya</button></div>
+            </div>
+          </article>
+
+          <!-- ===== Topik 3 ===== -->
+          <article class="panel" role="tabpanel" id="t2" aria-labelledby="tab2" hidden>
+            <h3>Cara menyampaikan pendapat</h3>
+
+            <div class="video-box">
+              <h4 class="video-judul">Video materi</h4>
+              <div class="video-bingkai" data-video="" data-judul="Cara menyampaikan pendapat"></div>
+              <p class="video-ket">Sumber: YouTube</p>
+            </div>
+
+            <p>UU No. 9 Tahun 1998 menyebut beberapa bentuk penyampaian pendapat di muka umum:</p>
+            <ul>
+              <li><strong>Unjuk rasa atau demonstrasi:</strong> menyampaikan pendapat dengan tuntutan secara demonstratif di muka umum.</li>
+              <li><strong>Pawai:</strong> arak-arakan di jalan umum.</li>
+              <li><strong>Rapat umum:</strong> pertemuan terbuka untuk menyampaikan pendapat.</li>
+              <li><strong>Mimbar bebas:</strong> kegiatan berpendapat secara lisan di tempat terbuka tanpa tema tertentu.</li>
+            </ul>
+            <div class="kotak-info"><p><strong>Pemberitahuan wajib.</strong> Penyelenggara aksi harus memberi tahu Polri secara tertulis paling lambat 3 × 24 jam sebelum kegiatan dimulai. Ini bukan izin, tetapi pemberitahuan agar aparat dapat membantu pengamanan.</p></div>
+            <p>Selain aksi di jalan, kamu juga bisa menyampaikan pendapat lewat surat pembaca, forum diskusi, musyawarah, organisasi siswa, atau kanal aduan resmi.</p>
+            <div class="panel-nav">
+              <button class="tombol kecil pucat lanjut" data-i="1">Sebelumnya</button>
+              <div><button class="tombol kecil pucat tandai" data-i="2">Tandai selesai</button> <button class="tombol kecil gelap lanjut" data-i="3">Topik berikutnya</button></div>
+            </div>
+          </article>
+
+          <!-- ===== Topik 4 ===== -->
+          <article class="panel" role="tabpanel" id="t3" aria-labelledby="tab3" hidden>
+            <h3>Batasan dan kewajiban</h3>
+
+            <div class="video-box">
+              <h4 class="video-judul">Video materi</h4>
+              <div class="video-bingkai" data-video="" data-judul="Batasan dan kewajiban berpendapat"></div>
+              <p class="video-ket">Sumber: YouTube</p>
+            </div>
+
+            <p>Hak selalu berjalan bersama kewajiban. Menurut UU No. 9 Tahun 1998, orang yang menyampaikan pendapat wajib:</p>
+            <ul>
+              <li>menghormati hak dan kebebasan orang lain,</li>
+              <li>menghormati aturan moral yang diakui umum,</li>
+              <li>menaati hukum dan peraturan perundang-undangan,</li>
+              <li>menjaga keamanan dan ketertiban umum,</li>
+              <li>menjaga persatuan dan kesatuan bangsa.</li>
+            </ul>
+            <div class="dua-kolom">
+              <div class="kartu-mini ya">
+                <h4>Contoh yang wajar</h4>
+                <ul>
+                  <li>Mengkritik kebijakan sekolah lewat forum OSIS</li>
+                  <li>Menulis opini disertai data dan sumber</li>
+                  <li>Aksi damai dengan pemberitahuan resmi</li>
+                </ul>
+              </div>
+              <div class="kartu-mini tidak">
+                <h4>Contoh yang melanggar</h4>
+                <ul>
+                  <li>Menyebar fitnah atau hoaks</li>
+                  <li>Menghina suku, agama, atau ras</li>
+                  <li>Aksi yang merusak fasilitas umum</li>
+                </ul>
+              </div>
+            </div>
+            <p>Penyampaian pendapat juga tidak boleh dilakukan di tempat tertentu, seperti lingkungan istana kepresidenan, tempat ibadah, instalasi militer, rumah sakit, dan objek vital nasional.</p>
+            <div class="panel-nav">
+              <button class="tombol kecil pucat lanjut" data-i="2">Sebelumnya</button>
+              <div><button class="tombol kecil pucat tandai" data-i="3">Tandai selesai</button> <button class="tombol kecil gelap lanjut" data-i="4">Topik berikutnya</button></div>
+            </div>
+          </article>
+
+          <!-- ===== Topik 5 ===== -->
+          <article class="panel" role="tabpanel" id="t4" aria-labelledby="tab4" hidden>
+            <h3>Berpendapat di ruang digital</h3>
+
+            <div class="video-box">
+              <h4 class="video-judul">Video materi</h4>
+              <div class="video-bingkai" data-video="" data-judul="Berpendapat di ruang digital"></div>
+              <p class="video-ket">Sumber: YouTube</p>
+            </div>
+
+            <p>Media sosial membuat pendapat menyebar cepat dan menjangkau banyak orang. Karena itu, tanggung jawabnya juga lebih besar.</p>
+            <ul>
+              <li><strong>Periksa sebelum membagikan.</strong> Cek sumber dan tanggal informasi agar tidak ikut menyebar hoaks.</li>
+              <li><strong>Pisahkan kritik dan hinaan.</strong> Kritik menyasar gagasan atau kebijakan, hinaan menyasar pribadi.</li>
+              <li><strong>Ingat jejak digital.</strong> Unggahan sulit dihapus sepenuhnya dan bisa dilihat siapa saja.</li>
+              <li><strong>Pahami aturan.</strong> Di dunia maya berlaku juga UU ITE, termasuk ketentuan tentang pencemaran nama baik dan ujaran kebencian.</li>
+            </ul>
+            <div class="kutipan"><p><strong>Tips cepat:</strong> sebelum mengunggah, tanyakan tiga hal. Apakah ini benar? Apakah ini perlu? Apakah ini tidak merugikan orang lain?</p></div>
+            <div class="panel-nav">
+              <button class="tombol kecil pucat lanjut" data-i="3">Sebelumnya</button>
+              <div><button class="tombol kecil pucat tandai" data-i="4">Tandai selesai</button> <a href="kuis.html" class="tombol kecil gelap">Coba kuisnya</a></div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+<!-- ===== DISKUSI MATERI ===== -->
+<section class="seksi diskusi-materi" id="diskusi" data-halaman="materi-pengantar">
+  <div class="wadah">
+    <h2 class="seksi-judul">Diskusi materi</h2>
+    <p class="seksi-intro">Ada yang belum dipahami atau ingin berbagi pendapat? Tulis di sini dan tanggapi teman dengan santun.</p>
+
+    <section class="komentar" aria-labelledby="dmJudul">
+
+      <div class="komentar-atas">
+        <h3 class="judul-balasan" id="dmJudul">Komentar (0)</h3>
+        <div class="urutan" role="group" aria-label="Urutkan komentar">
+          <button type="button" class="chip" id="dmBaru" aria-pressed="true">Terbaru</button>
+          <button type="button" class="chip" id="dmLama" aria-pressed="false">Terlama</button>
+        </div>
+      </div>
+
+      <!-- KARTU KOLOM KOMENTAR -->
+      <div class="kartu-komentar">
+        <div class="avatar kecil" id="dmAvatar" aria-hidden="true">?</div>
+
+        <form class="kartu-isi" id="dmForm" novalidate>
+          <label class="kartu-judul" for="dmIsi">Tulis komentarmu</label>
+          <div class="info err" id="dmInfo" hidden></div>
+
+          <textarea id="dmIsi" maxlength="1000" disabled
+            placeholder="Masuk dulu untuk menulis komentar"></textarea>
+          <div class="pesan-error" id="dmError"></div>
+
+          <p class="catatan-login" id="dmLogin">
+            Kamu perlu <a href="login.html" class="tautan">masuk</a> untuk ikut berdiskusi.
+            Membaca komentar boleh tanpa akun.
+          </p>
+
+          <div class="baris-aksi">
+            <button type="submit" class="tombol gelap kecil" id="dmKirim" disabled>Kirim komentar</button>
+            <span class="hitung" id="dmHitung">0 / 1000</span>
+          </div>
+        </form>
+      </div>
+
+      <!-- DAFTAR KOMENTAR DARI PENGGUNA LAIN -->
+      <div class="daftar-balasan" id="dmDaftar" aria-live="polite"></div>
+
+    </section>   
+  </div>        
+</section>       
+
+<footer>
+  <div class="wadah"><p>UnMute · Media belajar Pendidikan Pancasila dan Kewarganegaraan. Rujukan: UUD 1945 dan UU No. 9 Tahun 1998.</p></div>
+</footer>
+
+  <script>
+    /* ===== Sapaan di navbar jika sudah login ===== */
+    try {
+      const nama = localStorage.getItem('namaUser');
+      const link = document.getElementById('linkMasuk');
+      if (nama && link) link.textContent = 'Halo, ' + nama;
+    } catch (e) {}
+
+    /* ===== VIDEO MATERI ===== */
+    /* Menerima link YouTube lengkap ATAU ID 11 karakter */
+    function ambilIdYoutube(teks) {
+      if (!teks) return '';
+      teks = teks.trim();
+      const cocok = teks.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([A-Za-z0-9_-]{11})/);
+      if (cocok) return cocok[1];
+      return /^[A-Za-z0-9_-]{11}$/.test(teks) ? teks : '';
+    }
+
+    function pesanVideo(b, teks) {
+      const p = document.createElement('div');
+      p.textContent = teks;
+      p.style.cssText = 'position:absolute;inset:0;display:grid;place-items:center;padding:20px;text-align:center;color:#fff;background:#14213d;font-family:sans-serif;font-size:.95rem;line-height:1.5';
+      b.appendChild(p);
+    }
+
+    function siapkanVideo(b) {
+      const kotak = b.closest('.video-box');
+      b.innerHTML = '';
+      /* jaga-jaga bila CSS video belum termuat: kotak tetap punya tinggi */
+      b.style.position = 'relative';
+      b.style.aspectRatio = '16 / 9';
+      b.style.overflow = 'hidden';
+      const judul = b.dataset.judul || 'video materi';
+
+      /* A. Video dari file sendiri */
+      if (b.dataset.file) {
+        const v = document.createElement('video');
+        v.controls = true;
+        v.preload = 'none';
+        if (b.dataset.poster) v.poster = b.dataset.poster;
+        v.src = b.dataset.file;
+        v.setAttribute('aria-label', judul);
+        v.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;background:#000';
+        b.appendChild(v);
+        return;
+      }
+
+      /* B. Video YouTube */
+      const sumber = (b.dataset.video || '').trim();
+      if (!sumber) {                      /* belum diisi: sembunyikan seluruh kotak video */
+        if (kotak) kotak.hidden = true;
+        return;
+      }
+      if (kotak) kotak.hidden = false;
+
+      const id = ambilIdYoutube(sumber);
+      if (!id) {
+        pesanVideo(b, 'Link YouTube tidak dikenali. Periksa isi data-video.');
+        return;
+      }
+
+      /* tautan cadangan di bawah video */
+      const ket = kotak ? kotak.querySelector('.video-ket') : null;
+      if (ket && !ket.querySelector('a')) {
+        ket.appendChild(document.createTextNode(' · '));
+        const a = document.createElement('a');
+        a.href = 'https://www.youtube.com/watch?v=' + encodeURIComponent(id);
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.textContent = 'Tonton di YouTube';
+        ket.appendChild(a);
+      }
+
+      const tombol = document.createElement('button');
+      tombol.type = 'button';
+      tombol.className = 'video-putar';
+      tombol.setAttribute('aria-label', 'Putar video: ' + judul);
+      tombol.style.backgroundImage = 'url(https://i.ytimg.com/vi/' + encodeURIComponent(id) + '/hqdefault.jpg)';
+      const ikon = document.createElement('span');
+      ikon.className = 'ikon-putar';
+      tombol.appendChild(ikon);
+
+      tombol.addEventListener('click', () => {
+        const f = document.createElement('iframe');
+        f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0';
+        f.title = judul;
+        f.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture';
+        f.allowFullscreen = true;
+        f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0;background:#000';
+        b.innerHTML = '';
+        b.appendChild(f);
+      });
+      b.appendChild(tombol);
+    }
+
+    function resetSemuaVideo() {
+      document.querySelectorAll('.video-bingkai').forEach(siapkanVideo);
+    }
+
+    /* ===== TAB + PROGRES ===== */
+    const tabs = document.querySelectorAll('.topik-btn');
+    const panels = document.querySelectorAll('.panel');
+    const tombolTandai = document.querySelectorAll('.tandai');
+    const selesai = new Set();
+
+    /* Muat progres tersimpan */
+    try { JSON.parse(localStorage.getItem('topikSelesai') || '[]').forEach(i => selesai.add(i)); } catch (e) {}
+    function simpan() { try { localStorage.setItem('topikSelesai', JSON.stringify([...selesai])); } catch (e) {} }
+
+    function tampilkanStatus() {
+      tabs.forEach((t, i) => t.classList.toggle('selesai', selesai.has(i)));
+      tombolTandai.forEach(b => b.textContent = selesai.has(+b.dataset.i) ? 'Sudah selesai ✓' : 'Tandai selesai');
+      const n = selesai.size, total = tabs.length;
+      document.getElementById('progresLabel').textContent = n + ' dari ' + total + ' topik selesai';
+      document.getElementById('progresIsi').style.width = (n / total * 100) + '%';
+      document.getElementById('progresBar').setAttribute('aria-valuenow', n);
+    }
+
+    function bukaTopik(i, gulir = true) {
+      resetSemuaVideo();   /* hentikan video topik sebelumnya & siapkan yang baru */
+      tabs.forEach((t, n) => t.setAttribute('aria-selected', n === i));
+      panels.forEach((p, n) => p.hidden = n !== i);
+      if (gulir) window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    tabs.forEach((t, i) => t.addEventListener('click', () => bukaTopik(i)));
+    document.querySelectorAll('.lanjut').forEach(b => b.addEventListener('click', () => bukaTopik(+b.dataset.i)));
+    tombolTandai.forEach(b => b.addEventListener('click', () => {
+      const i = +b.dataset.i;
+      if (selesai.has(i)) selesai.delete(i); else selesai.add(i);
+      simpan();
+      tampilkanStatus();
+    }));
+
+    /* Buka topik sesuai kartu yang dipilih (materi.html?topik=2) */
+    const awal = parseInt(new URLSearchParams(location.search).get('topik'), 10);
+    tampilkanStatus();
+    bukaTopik(awal >= 0 && awal < tabs.length ? awal : 0, false);
+  
+  </script>
+
+<script type="module">
+  import { auth, db } from "./firebase-config.js";
+  import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import {
+    collection, addDoc, query, orderBy, onSnapshot,
+    serverTimestamp, doc, deleteDoc
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const el = id => document.getElementById(id);
+  const HALAMAN = el("diskusi").dataset.halaman;
+  const koleksi = collection(db, "materi", HALAMAN, "komentar");
+
+  let user = null;
+  let data = [];
+  let urutan = "baru";
+
+  function buat(tag, kelas, teks) {
+    const n = document.createElement(tag);
+    if (kelas) n.className = kelas;
+    if (teks !== undefined) n.textContent = teks;
+    return n;
+  }
+  const namaDari = u => u.displayName || u.email.split("@")[0];
+  function waktu(ts) {
+    if (!ts || !ts.toDate) return "baru saja";
+    return ts.toDate().toLocaleString("id-ID", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+  }
+  function info(teks) { const i = el("dmInfo"); i.textContent = teks; i.hidden = !teks; }
+
+  /* ===== Gambar daftar komentar ===== */
+  function gambar() {
+    el("dmJudul").textContent = "Komentar (" + data.length + ")";
+    const wadah = el("dmDaftar");
+    wadah.innerHTML = "";
+
+    if (!data.length) {
+      const k = buat("div", "kosong");
+      k.appendChild(buat("p", "", "Belum ada komentar. Jadilah yang pertama memulai diskusi."));
+      wadah.appendChild(k);
+      return;
+    }
+
+    const ms = b => (b.waktu && b.waktu.toMillis) ? b.waktu.toMillis() : Date.now();
+    const urut = [...data].sort((a, b) => urutan === "baru" ? ms(b) - ms(a) : ms(a) - ms(b));
+
+    urut.forEach(b => {
+      const milikku = !!user && user.uid === b.uid;
+      const kartu = buat("div", "balasan" + (milikku ? " milikku" : ""));
+
+      const p = buat("div", "penulis");
+      p.appendChild(buat("div", "avatar kecil", (b.penulis || "?").charAt(0)));
+      const kolom = buat("div");
+      const nama = buat("div", "nama");
+      nama.appendChild(document.createTextNode(b.penulis));
+      if (milikku) nama.appendChild(buat("span", "lencana", "Kamu"));
+      kolom.appendChild(nama);
+      kolom.appendChild(buat("div", "waktu", waktu(b.waktu)));
+      p.appendChild(kolom);
+
+      if (milikku) {
+        const h = buat("button", "hapus", "Hapus");
+        h.type = "button";
+        h.addEventListener("click", async () => {
+          if (!confirm("Hapus komentar ini?")) return;
+          try { await deleteDoc(doc(db, "materi", HALAMAN, "komentar", b.id)); }
+          catch (err) { alert("Komentar gagal dihapus."); console.error(err); }
+        });
+        p.appendChild(h);
+      }
+
+      kartu.appendChild(p);
+      kartu.appendChild(buat("p", "isi-teks", b.isi));
+      wadah.appendChild(kartu);
+    });
+  }
+
+  /* ===== Muat komentar secara real-time ===== */
+  onSnapshot(query(koleksi, orderBy("waktu", "asc")), snap => {
+    data = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    gambar();
+  }, err => {
+    el("dmDaftar").innerHTML = "";
+    const k = buat("div", "kosong");
+    k.appendChild(buat("p", "", "Komentar belum bisa dimuat. Periksa konfigurasi dan aturan Firestore."));
+    el("dmDaftar").appendChild(k);
+    console.error(err);
+  });
+
+  /* ===== Urutan ===== */
+  function setUrutan(u) {
+    urutan = u;
+    el("dmBaru").setAttribute("aria-pressed", u === "baru");
+    el("dmLama").setAttribute("aria-pressed", u === "lama");
+    gambar();
+  }
+  el("dmBaru").addEventListener("click", () => setUrutan("baru"));
+  el("dmLama").addEventListener("click", () => setUrutan("lama"));
+
+  /* ===== Hitung huruf ===== */
+  el("dmIsi").addEventListener("input", () => {
+    el("dmHitung").textContent = el("dmIsi").value.length + " / 1000";
+  });
+
+  /* ===== Kirim komentar ===== */
+  el("dmForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    el("dmError").textContent = ""; info("");
+    const isi = el("dmIsi").value.trim();
+    if (isi.length < 2) { el("dmError").textContent = "Komentar minimal 2 karakter."; return; }
+    if (!user) return;
+
+    const tombol = el("dmKirim");
+    tombol.disabled = true; tombol.textContent = "Mengirim…";
+    try {
+      await addDoc(koleksi, { isi, penulis: namaDari(user), uid: user.uid, waktu: serverTimestamp() });
+      el("dmIsi").value = "";
+      el("dmHitung").textContent = "0 / 1000";
+    } catch (err) {
+      info("Komentar gagal dikirim. Pastikan kamu sudah masuk dan aturan Firestore sudah dipublikasikan.");
+      console.error(err);
+    }
+    tombol.disabled = false; tombol.textContent = "Kirim komentar";
+  });
+
+  /* ===== Status login ===== */
+  onAuthStateChanged(auth, u => {
+    user = u;
+    el("dmForm").hidden = !u;
+    el("dmLogin").hidden = !!u;
+    el("dmAvatar").textContent = u ? namaDari(u).charAt(0) : "?";
+    gambar();
+  });
+</script>
+
+</body>
+</html>

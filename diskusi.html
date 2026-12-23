@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diskusi – UnMute</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="wadah">
+      <a href="index.html" class="logo">Un<span>Mute</span></a>
+      <nav aria-label="Navigasi utama">
+        <a href="index.html">Beranda</a>
+        <a href="daftar-materi.html">Materi</a>
+        <a href="kuis.html">Kuis</a>
+        <a href="berita.html">Berita</a>
+        <a href="diskusi.html" class="aktif">Diskusi</a>
+        <a href="login.html">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="judul-halaman">
+    <div class="wadah">
+      <h1>Ruang diskusi</h1>
+      <p>Tempat semua orang berbagi pendapat tentang hak kebebasan berpendapat.</p>
+    </div>
+  </section>
+
+  <section class="seksi diskusi-materi" id="diskusi">
+    <div class="wadah">
+      <h2 class="seksi-judul">Diskusi</h2>
+      <p class="seksi-intro">Ada yang belum dipahami atau ingin berbagi pendapat? Tulis di sini tanpa perlu login, dan tanggapi teman dengan santun.</p>
+
+      <section class="komentar" aria-labelledby="dmJudul">
+
+        <div class="komentar-atas">
+          <h3 class="judul-balasan" id="dmJudul">Komentar (0)</h3>
+          <div class="urutan" role="group" aria-label="Urutkan komentar">
+            <button type="button" class="chip" id="dmBaru" aria-pressed="true">Terbaru</button>
+            <button type="button" class="chip" id="dmLama" aria-pressed="false">Terlama</button>
+          </div>
+        </div>
+
+        <!-- Alat simulasi -->
+        <div class="urutan" style="margin-bottom:16px">
+          <button type="button" class="chip" id="dmContoh">Isi komentar contoh</button>
+          <button type="button" class="chip" id="dmKosongkan">Hapus semua</button>
+        </div>
+
+        <!-- DAFTAR KOMENTAR -->
+        <div class="daftar-balasan" id="dmDaftar" aria-live="polite"></div>
+
+        <!-- BAR KOMENTAR: menempel di bawah layar -->
+        <div class="bar-komentar">
+          <form id="dmForm" novalidate>
+            <div class="nama-tamu">
+              <input type="text" id="dmNama" maxlength="30" placeholder="Nama kamu (contoh: Budi)" aria-label="Nama kamu" autocomplete="off">
+            </div>
+
+            <div class="bar-baris">
+              <div class="avatar kecil" id="dmAvatar" aria-hidden="true">T</div>
+              <textarea id="dmIsi" rows="1" maxlength="1000" aria-label="Tulis komentar"
+                placeholder="Tulis pendapat, pertanyaan, atau tanggapanmu…"></textarea>
+              <button type="submit" class="tombol gelap kecil" id="dmKirim">Kirim</button>
+            </div>
+
+            <div class="bar-bawah">
+              <span class="pesan-error" id="dmError"></span>
+              <span class="hitung" id="dmHitung">0 / 1000</span>
+            </div>
+          </form>
+        </div>
+
+      </section>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wadah"><p>UnMute · Media belajar Pendidikan Pancasila dan Kewarganegaraan. Rujukan: UUD 1945 dan UU No. 9 Tahun 1998.</p></div>
+  </footer>
+
+  <script>
+    const el = id => document.getElementById(id);
+    const KUNCI = "diskusiLokal";
+
+    /* ===== Data: tersimpan di browser ===== */
+    function muat() {
+      try { return JSON.parse(localStorage.getItem(KUNCI) || "[]"); } catch (e) { return []; }
+    }
+    function simpanData() {
+      try { localStorage.setItem(KUNCI, JSON.stringify(data)); } catch (e) {}
+    }
+    let data = muat();
+    let urutan = "baru";
+    let balasAktif = null;   /* { tujuanId, indukId, nama } */
+    let draft = "";
+
+    /* ===== Identitas: berdasarkan nama yang diisi ===== */
+    function namaSaya() {
+      return el("dmNama").value.trim().slice(0, 30) || "Tamu";
+    }
+    const uidSaya = () => namaSaya().toLowerCase();
+
+    /* ===== Util ===== */
+    function buat(tag, kelas, teks) {
+      const n = document.createElement(tag);
+      if (kelas) n.className = kelas;
+      if (teks !== undefined) n.textContent = teks;
+      return n;
+    }
+    function waktu(t) {
+      return new Date(t).toLocaleString("id-ID", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+    }
+    const idBaru = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+
+    /* ===== Satu kartu komentar ===== */
+    function kartu(c, o) {
+      const milikku = c.uid === uidSaya();
+      const k = buat("div", "balasan" + (milikku ? " milikku" : ""));
+
+      const p = buat("div", "penulis");
+      p.appendChild(buat("div", "avatar kecil", (c.penulis || "?").charAt(0)));
+      const kolom = buat("div");
+      const nama = buat("div", "nama");
+      nama.appendChild(document.createTextNode(c.penulis));
+      if (milikku) nama.appendChild(buat("span", "lencana", "Kamu"));
+      kolom.appendChild(nama);
+      kolom.appendChild(buat("div", "waktu", waktu(c.waktu)));
+      p.appendChild(kolom);
+      k.appendChild(p);
+
+      if (o.balasan && c.replyKe) k.appendChild(buat("div", "ke-nama", "Membalas " + c.replyKe));
+      k.appendChild(buat("p", "isi-teks", c.isi));
+
+      const aksi = buat("div", "aksi-teks");
+      const balas = buat("button", "tombol-teks", "Balas");
+      balas.type = "button";
+      balas.addEventListener("click", () => {
+        balasAktif = (balasAktif && balasAktif.tujuanId === c.id)
+          ? null
+          : { tujuanId: c.id, indukId: c.parentId || c.id, nama: c.penulis };
+        draft = "";
+        gambar();
+        const t = el("dmBalasIsi");
+        if (t) t.focus();
+      });
+      aksi.appendChild(balas);
+
+      /* komentar utama yang sudah dibalas tidak bisa dihapus agar balasan tidak yatim */
+      if (milikku && (o.balasan || !o.punyaAnak)) {
+        const h = buat("button", "tombol-teks merah", "Hapus");
+        h.type = "button";
+        h.addEventListener("click", () => {
+          if (!confirm("Hapus komentar ini?")) return;
+          data = data.filter(x => x.id !== c.id);
+          simpanData();
+          gambar();
+        });
+        aksi.appendChild(h);
+      }
+      k.appendChild(aksi);
+      return k;
+    }
+
+    /* ===== Formulir balasan ===== */
+    function formBalas() {
+      const f = buat("form", "form-balas");
+      f.noValidate = true;
+
+      const ta = buat("textarea");
+      ta.id = "dmBalasIsi";
+      ta.maxLength = 1000;
+      ta.value = draft;
+      ta.placeholder = "Balas " + balasAktif.nama + "…";
+      ta.setAttribute("aria-label", "Tulis balasan untuk " + balasAktif.nama);
+      ta.addEventListener("input", () => { draft = ta.value; });
+      f.appendChild(ta);
+
+      const err = buat("div", "pesan-error");
+      f.appendChild(err);
+
+      const baris = buat("div", "baris-aksi");
+      const kirim = buat("button", "tombol gelap kecil", "Kirim balasan");
+      kirim.type = "submit";
+      const batal = buat("button", "tombol pucat kecil", "Batal");
+      batal.type = "button";
+      batal.addEventListener("click", () => { balasAktif = null; draft = ""; gambar(); });
+      baris.appendChild(kirim);
+      baris.appendChild(batal);
+      f.appendChild(baris);
+
+      f.addEventListener("submit", e => {
+        e.preventDefault();
+        const isi = ta.value.trim();
+        if (isi.length < 2) { err.textContent = "Balasan minimal 2 karakter."; return; }
+        data.push({
+          id: idBaru(), isi, penulis: namaSaya(), uid: uidSaya(),
+          parentId: balasAktif.indukId, replyKe: balasAktif.nama, waktu: Date.now()
+        });
+        simpanData();
+        balasAktif = null; draft = "";
+        gambar();
+      });
+      return f;
+    }
+
+    /* ===== Gambar seluruh daftar ===== */
+    function gambar() {
+      const sedangMengetik = document.activeElement && document.activeElement.id === "dmBalasIsi";
+      const wadah = el("dmDaftar");
+      wadah.innerHTML = "";
+      el("dmJudul").textContent = "Komentar (" + data.length + ")";
+
+      const utama = data.filter(c => !c.parentId);
+      const anak = {};
+      data.filter(c => c.parentId).forEach(c => { (anak[c.parentId] = anak[c.parentId] || []).push(c); });
+
+      if (!utama.length) {
+        const k = buat("div", "kosong");
+        k.appendChild(buat("p", "", "Belum ada komentar. Jadilah yang pertama memulai diskusi."));
+        wadah.appendChild(k);
+        return;
+      }
+
+      utama.sort((a, b) => urutan === "baru" ? b.waktu - a.waktu : a.waktu - b.waktu);
+
+      utama.forEach(c => {
+        const bal = (anak[c.id] || []).sort((a, b) => a.waktu - b.waktu);
+        const k = kartu(c, { balasan: false, punyaAnak: bal.length > 0 });
+
+        if (balasAktif && balasAktif.tujuanId === c.id) k.appendChild(formBalas());
+
+        if (bal.length) {
+          const w = buat("div", "anak");
+          bal.forEach(r => {
+            const kr = kartu(r, { balasan: true });
+            if (balasAktif && balasAktif.tujuanId === r.id) kr.appendChild(formBalas());
+            w.appendChild(kr);
+          });
+          k.appendChild(w);
+        }
+        wadah.appendChild(k);
+      });
+
+      if (sedangMengetik) {
+        const t = el("dmBalasIsi");
+        if (t) { t.focus(); t.setSelectionRange(t.value.length, t.value.length); }
+      }
+    }
+
+    /* ===== Urutan ===== */
+    function setUrutan(u) {
+      urutan = u;
+      el("dmBaru").setAttribute("aria-pressed", u === "baru");
+      el("dmLama").setAttribute("aria-pressed", u === "lama");
+      gambar();
+    }
+    el("dmBaru").addEventListener("click", () => setUrutan("baru"));
+    el("dmLama").addEventListener("click", () => setUrutan("lama"));
+
+    /* ===== Kolom ketik: membesar otomatis, Enter = kirim, Shift+Enter = baris baru ===== */
+    const kolomIsi = el("dmIsi");
+    function sesuaikanTinggi() {
+      kolomIsi.style.height = "auto";
+      kolomIsi.style.height = Math.min(kolomIsi.scrollHeight, 140) + "px";
+    }
+    kolomIsi.addEventListener("input", () => {
+      el("dmHitung").textContent = kolomIsi.value.length + " / 1000";
+      sesuaikanTinggi();
+    });
+    kolomIsi.addEventListener("keydown", e => {
+      if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); el("dmForm").requestSubmit(); }
+    });
+
+    /* ===== Nama: diingat, dan menentukan komentar mana yang "milikmu" ===== */
+    try { el("dmNama").value = localStorage.getItem("namaDiskusi") || ""; } catch (e) {}
+    function perbaruiAvatar() { el("dmAvatar").textContent = namaSaya().charAt(0); }
+    el("dmNama").addEventListener("input", () => {
+      try { localStorage.setItem("namaDiskusi", el("dmNama").value); } catch (e) {}
+      perbaruiAvatar();
+      gambar();
+    });
+
+    /* ===== Kirim komentar baru ===== */
+    el("dmForm").addEventListener("submit", e => {
+      e.preventDefault();
+      el("dmError").textContent = "";
+      const isi = kolomIsi.value.trim();
+      if (isi.length < 2) { el("dmError").textContent = "Komentar minimal 2 karakter."; return; }
+      data.push({ id: idBaru(), isi, penulis: namaSaya(), uid: uidSaya(), parentId: null, waktu: Date.now() });
+      simpanData();
+      kolomIsi.value = "";
+      el("dmHitung").textContent = "0 / 1000";
+      sesuaikanTinggi();
+      gambar();
+    });
+
+    /* ===== Alat simulasi ===== */
+    el("dmContoh").addEventListener("click", () => {
+      const t = Date.now();
+      const a = idBaru(), b = idBaru();
+      data.push(
+        { id: a, isi: "Menurutku kritik ke pemerintah itu penting, asal disampaikan dengan data dan bahasa yang sopan.", penulis: "Sinta", uid: "sinta", parentId: null, waktu: t - 600000 },
+        { id: b, isi: "Kalau mau demo, apakah harus izin dulu ke polisi?", penulis: "Andi", uid: "andi", parentId: null, waktu: t - 300000 },
+        { id: idBaru(), isi: "Bukan izin, tapi pemberitahuan tertulis paling lambat 3 × 24 jam sebelum kegiatan.", penulis: "Rina", uid: "rina", parentId: b, replyKe: "Andi", waktu: t - 120000 }
+      );
+      simpanData();
+      gambar();
+    });
+    el("dmKosongkan").addEventListener("click", () => {
+      if (!confirm("Hapus semua komentar simulasi?")) return;
+      data = [];
+      simpanData();
+      balasAktif = null; draft = "";
+      gambar();
+    });
+
+    /* ===== Sinkron antar tab di browser yang sama ===== */
+    window.addEventListener("storage", e => {
+      if (e.key === KUNCI) { data = muat(); gambar(); }
+    });
+
+    perbaruiAvatar();
+    gambar();
+  </script>
+</body>
+</html>

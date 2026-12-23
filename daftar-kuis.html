@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pilih Kuis – UnMute</title>
+  <script src="auth.js" data-wajib></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="wadah">
+      <a href="index.html" class="logo">Un<span>Mute</span></a>
+      <nav aria-label="Navigasi utama">
+        <a href="index.html">Beranda</a>
+        <a href="daftar-materi.html">Materi</a>
+        <a href="daftar-kuis.html" class="aktif">Kuis</a>
+        <a href="berita.html">Berita</a>
+        <a href="diskusi.html">Forum</a>
+        <a href="login.html">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="judul-halaman">
+    <div class="wadah">
+      <h1>Pilih kuis</h1>
+      <p>Pilih kuis sesuai topik yang baru kamu pelajari. Kamu bisa mengulang kapan saja untuk memperbaiki skor.</p>
+    </div>
+  </section>
+
+  <main class="daftar-wrap">
+    <div class="wadah">
+
+      <div class="ringkas-progres">
+        <div class="progres-label" id="progresLabel">0 dari 4 kuis sudah dicoba</div>
+        <div class="progres" role="progressbar" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" id="progresBar">
+          <div class="progres-isi" id="progresIsi"></div>
+        </div>
+      </div>
+
+      <div class="kartu-grid dua">
+
+        <a class="kartu-materi" href="kuis.html?kuis=hukum" data-kuis="hukum">
+          <span class="nomor">1</span>
+          <span class="tingkat">Mudah</span>
+          <h3>Dasar hukum kebebasan berpendapat</h3>
+          <p>Uji pemahamanmu tentang UUD 1945, UU No. 9 Tahun 1998, dan DUHAM.</p>
+          <div class="meta"><span>5 soal</span><span class="status">Belum dicoba</span></div>
+        </a>
+
+        <a class="kartu-materi" href="kuis.html?kuis=cara" data-kuis="cara">
+          <span class="nomor">2</span>
+          <span class="tingkat sedang">Sedang</span>
+          <h3>Cara dan batasan berpendapat</h3>
+          <p>Bentuk penyampaian pendapat, kewajiban pemberitahuan, dan hal-hal yang dilarang.</p>
+          <div class="meta"><span>5 soal</span><span class="status">Belum dicoba</span></div>
+        </a>
+
+        <a class="kartu-materi" href="kuis.html?kuis=digital" data-kuis="digital">
+          <span class="nomor">3</span>
+          <span class="tingkat sedang">Sedang</span>
+          <h3>Berpendapat di ruang digital</h3>
+          <p>Bijak bermedia sosial, membedakan kritik dan hinaan, serta mencegah hoaks.</p>
+          <div class="meta"><span>5 soal</span><span class="status">Belum dicoba</span></div>
+        </a>
+
+        <a class="kartu-materi kartu-kuis" href="kuis.html?kuis=campur" data-kuis="campur">
+          <span class="nomor">4</span>
+          <span class="tingkat campuran">Campuran</span>
+          <h3>Kuis gabungan</h3>
+          <p>Soal dari semua topik. Cocok untuk mengecek pemahamanmu secara menyeluruh.</p>
+          <div class="meta"><span>8 soal</span><span class="status">Belum dicoba</span></div>
+        </a>
+
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wadah"><p>SUnMute · Media belajar Pendidikan Pancasila dan Kewarganegaraan. Rujukan: UUD 1945 dan UU No. 9 Tahun 1998.</p></div>
+  </footer>
+
+  <script>
+    /* Sapaan di navbar jika sudah login */
+    try {
+      const nama = localStorage.getItem('namaUser');
+      if (nama) document.getElementById('linkMasuk').textContent = 'Halo, ' + nama;
+    } catch (e) {}
+
+    /* Skor terbaik disimpan oleh kuis.html */
+    let skor = {};
+    try { skor = JSON.parse(localStorage.getItem('skorKuis') || '{}'); } catch (e) {}
+
+    let dicoba = 0;
+    document.querySelectorAll('.kartu-materi[data-kuis]').forEach(k => {
+      const nilai = skor[k.dataset.kuis];
+      if (typeof nilai === 'number') {
+        dicoba++;
+        k.querySelector('.status').textContent = 'Skor terbaik: ' + nilai;
+        if (nilai >= 60) k.classList.add('selesai');
+      }
+    });
+
+    const total = 4;
+    document.getElementById('progresLabel').textContent = dicoba + ' dari ' + total + ' kuis sudah dicoba';
+    document.getElementById('progresIsi').style.width = (dicoba / total * 100) + '%';
+    document.getElementById('progresBar').setAttribute('aria-valuenow', dicoba);
+  </script>
+</body>
+</html>
